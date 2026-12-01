@@ -312,6 +312,69 @@
 const ENTRIES = [
  {
   "category": "开源项目",
+  "core": "装上谷歌官方的 Gemini Frontend Design Skill，只用一句话让 Gemini 做成都介绍页，选图、配色、布局与文案都有设计感、没有 AI 味。",
+  "date": "2026-11-30",
+  "detail": [
+   {
+    "h": "视频里是什么",
+    "items": [
+     "GeekTechs 2026-11-30 视频，转述网友 0xAllen 的实测：只提一句话做成都介绍页，生成效果直接拉满。",
+     "生成页含熊猫风物、火锅烟火等章节，图片选择、色彩搭配、页面布局都极具设计感，文案充满烟火气，完全没有以往的 AI 味。",
+     "核心就是装了 Gemini Frontend Design 的官方 Skill。"
+    ]
+   },
+   {
+    "h": "Skill 的设计铁律",
+    "items": [
+     "先定一个鲜明的视觉方向，首屏贴合页面真正用途，靠字体、比例、色彩、图片与动效撑起体验，不靠装饰性界面元素。",
+     "最多用 2 种字体，正文字号最多 3 档；首屏大标题与品牌字标不在此限，但首屏 13px 以下的小字不许出现。",
+     "拒绝重复的套路排版，如左右对半分的大图区、千篇一律的米色与霓虹配色；配色从主题本身提炼，弱化文字须过 WCAG AA 4.5:1 对比度。",
+     "交付前须看渲染后的页面做视觉检查，桌面与手机 390x844 都要看。"
+    ]
+   },
+   {
+    "h": "安装",
+    "items": [
+     "终端一句：npx skills add google-gemini/demolab --skill gemini-frontend-design。",
+     "也可手动把 skill 文件夹放到 ~/.claude/skills/gemini-frontend-design/，单个项目用 .claude/skills/gemini-frontend-design/。",
+     "支持 Claude Code、Codex、Cursor、Gemini CLI 等一切支持 Agent Skills 格式的工具；协议 Apache-2.0。"
+    ]
+   },
+   {
+    "h": "提醒",
+    "items": [
+     "视频里的「一句话出效果」是发帖人自己的单次实测，未经独立复核。",
+     "Skill 本身只是一份设计规则文档，不含模型调用，效果仍取决于所用的模型与提示。"
+    ]
+   }
+  ],
+  "id": "gemini-frontend-design-skill",
+  "points": [
+   "官方 Skill，出自 google-gemini/demolab 仓库",
+   "一句话生成成都介绍页，选图配色布局文案都有设计感",
+   "铁律：最多两种字体、正文最多三种字号，拒绝套路排版"
+  ],
+  "sources": [
+   {
+    "label": "视频号：GeekTechs《Gemini审美直接起飞！装上官方设计Skill 一句话生成高级感网页！》",
+    "url": "https://weixin.qq.com/sph/AxaGpHcbj9"
+   },
+   {
+    "label": "GitHub：google-gemini/demolab（gemini-frontend-design）",
+    "url": "https://github.com/google-gemini/demolab"
+   }
+  ],
+  "subtopic": "Agent Skill",
+  "tags": [
+   "Gemini",
+   "网页设计",
+   "Agent Skill"
+  ],
+  "title": "Gemini 官方前端设计 Skill：一句话生成有烟火气的成都介绍页",
+  "video": "videos/gemini-frontend-design-skill.mp4"
+ },
+ {
+  "category": "开源项目",
   "core": "不用视频模型，只用即梦出静态图、代码驱动运动，把多人广播剧配成带插画与完整字幕的 1080p 视频，5 分钟约 324 积分。",
   "date": "2026-12-01",
   "detail": [
