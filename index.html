@@ -312,6 +312,71 @@
 const ENTRIES = [
  {
   "category": "开源项目",
+  "core": "Opus 有视觉审美却没有听觉，Agent 配音效只会滥用合成器；这个 Skill 让 Agent 按下载量、评分与录制说明去免费音效库挑真实音效，7 秒动效盲测胜出。",
+  "date": "2026-11-01",
+  "detail": [
+   {
+    "h": "为什么 Agent 配不好音效",
+    "items": [
+     "Opus 的视觉审美来自多轮比较：追踪调用链会发现它经常并排多个视觉方案，这些图叫 CMP，是 Compare 的缩写，经过很多轮比较才逐步打磨出视觉动效。",
+     "但它在声音这里没有这个能力，会坦诚说「我没有听觉，需要你来帮忙听」。",
+     "作者研究声音一年，把视频音效问题归为两大类：节奏与音色。"
+    ]
+   },
+   {
+    "h": "节奏与音色",
+    "items": [
+     "节奏：传统剪辑要把音效拖进时间线、对准卡片弹出的那一帧、反复试听微调，有几张卡就要对几个音；Vibe Motion 的动效是代码，Agent 能直接读到第几帧第几个卡片弹出，节奏卡点根本不是问题，问题是声音从哪来。",
+     "POP 音适合合成器：振荡器发出基础波形，ADSR 包络决定起音与衰减，滤波器负责修音色。",
+     "活的声音合成器调不出来：星战光剑是本·伯特把老式放映机马达声与电视显像管电流干扰混出来的，激光枪是拿扳手敲无线电塔拉索录的；阿凡达潘多拉的发光植物与斑西兽尖啸，靠实录雨林、动物与水流声才有沉浸感。",
+     "没 Skill 的 Agent 只会频繁用合成器，靠数学算法与傅里叶变换把声音从时域转成频域评判低沉还是尖锐，对人耳来说依然非常粗糙。"
+    ]
+   },
+   {
+    "h": "解法与盲测",
+    "items": [
+     "解法很简单：提供带标注的音效库，Pixabay、Freesound、Mixkit、Kenney 等；Pixabay 有点赞数、下载数与上传者写的录制说明，点赞高的音效往往音色质感更好。",
+     "作者做了 AB 盲测：同一段 7 秒产品动效（标题飞入、四张卡片弹出、开关翻页、标志落地），让两个 Agent 用搜索顺序不同的两个 Skill 配音，优先带人类反馈音效库的 A 版胜出。",
+     "唯一例外是开关声：A 用的 Freesound 真实手电筒开关得分不错，但比不过 B 里 Kenney 专做的 UI 音；所以 Skill 里还要打补丁，UI 音优先 Kenney。"
+    ]
+   },
+   {
+    "h": "仓库与提醒",
+    "items": [
+     "仓库 vibe-motion/sound，2026-10-28 建仓，现 38 星；一个 SKILL.md 加两个纯 Python 标准库脚本，装进 Claude Code 就能用。",
+     "注意：仓库简介写着搜 Pixabay、Freesound、Mixkit、Kenney 四个库，但开源免费版实际只接了 Freesound。",
+     "满血版含音效检索、程序化音频制作、混音处理三个 Skill，要去 B 站充电获取，不在开源仓库里。",
+     "前两期 100 多万播放的视频音效，就是 Agent 用这个 Skill 自己配的（作者说法）；结尾结论：不一定非要用 Claude 和 Opus，豆包装上这个 Skill 也能用。"
+    ]
+   }
+  ],
+  "id": "vibe-motion-sound-skill",
+  "points": [
+   "Agent 听不见声音，靠下载量评分与录制说明挑音效",
+   "节奏不是问题：代码动效里第几帧哪张卡弹出都能读到",
+   "开源免费版只搜 Freesound，满血版要去 B 站充电"
+  ],
+  "sources": [
+   {
+    "label": "视频号：浙大猫学长《#vibemotion》",
+    "url": "https://weixin.qq.com/sph/AT7l3RC3Sw"
+   },
+   {
+    "label": "GitHub：vibe-motion/sound",
+    "url": "https://github.com/vibe-motion/sound"
+   }
+  ],
+  "subtopic": "音效",
+  "tags": [
+   "音效",
+   "Agent Skill",
+   "视频制作"
+  ],
+  "title": "Vibe Motion 音效 Skill：Agent 听不见声音，就用人类的反馈挑音效",
+  "video": "videos/vibe-motion-sound-skill.mp4"
+ },
+ {
+  "category": "开源项目",
   "core": "装上谷歌官方的 Gemini Frontend Design Skill，只用一句话让 Gemini 做成都介绍页，选图、配色、布局与文案都有设计感、没有 AI 味。",
   "date": "2026-11-30",
   "detail": [
