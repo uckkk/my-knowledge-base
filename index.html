@@ -311,6 +311,136 @@
 <script>
 const ENTRIES = [
  {
+  "category": "开源项目",
+  "core": "纯 Rust 重写无头 Blender 的建模、布尔运算与预览流程，1.2MB、冷启动约 17 毫秒，带 CLI、MCP 服务器与 Skill。",
+  "date": "2026-12-02",
+  "detail": [
+   {
+    "h": "是什么",
+    "items": [
+     "Forma 用纯 Rust 从头重写无头 Blender 5.3 的 3D 建模、布尔运算与工作室预览流程：双精度多面体 B-rep 内核、保证流形的 CSG 布尔、事务快照、零 GPU 四视图渲染。",
+     "声明式 Forma-Pipe 语言串联造型与操作（box | bevel | shell | cut），用语义选择器（top、sides、outer_rim）定位边面，不用脆弱的顶点序号。",
+     "导出 glb、step、3mf、stl、obj、svg、png，导入 glb、obj、stl；另有可选的 HTTP 服务器与 .blend 桥接。",
+     "只覆盖建模、布尔与预览这一段流程，不是完整 Blender，没有动画、雕刻等全套功能。"
+    ]
+   },
+   {
+    "h": "作者自测数字",
+    "items": [
+     "冷启动评测加导出：1306.8 毫秒降到 16.9 毫秒，约 77 倍快；二进制 953MB 降到 1.2MB，约 800 倍小；峰值内存 223MB 降到 2.16MB，约 103 倍省。",
+     "完成 token：12 个模型平均 294661 降到 84551，平均 3.49 倍省、最高 15.5 倍；通过率 79.1% 升到 95.5%。",
+     "基准为 6 项精确尺寸任务（法兰盘、三通、倒角外壳、六角螺母、细分马克杯、底座碗），12 个模型、10 个实验室对照，几何用 trimesh 加 scipy 独立验过。",
+     "以上全部为作者自测，未经独立验证。"
+    ]
+   },
+   {
+    "h": "怎么用",
+    "items": [
+     "零安装：npx -y forma-3d eval --strict --out flange.glb --render flange.png --draw flange.svg，WASM 引擎跨平台跑。",
+     "原生：git clone 后 cargo build --release，得到 1.2MB 二进制；也可 npm install forma-3d 当库调用。",
+     "给智能体用：MCP 服务器 4 个工具（eval、inspect、tx、export），模式预算 789 token；根目录带 SKILL.md、llms.txt、AGENTS.md 与 GBNF 约束解码语法。"
+    ]
+   },
+   {
+    "h": "注意",
+    "items": [
+     "推文写 1.1MB，仓库 README 写 1.2MB，以仓库为准。",
+     "基准里出现的 claude-opus-5.5、gpt-6.2、gemini-4 等模型名为作者写法。",
+     "仓库 2026-12-02 建仓，现 513 星、38 复刻，MIT 协议；推文附 3.5 分钟演示视频。"
+    ]
+   }
+  ],
+  "id": "forma-rust-blender",
+  "points": [
+   "1.2MB 对 953MB，冷启动 16.9 毫秒对 1306.8 毫秒，内存 2.16MB 对 223MB",
+   "声明式 Forma-Pipe 语言加 MCP 四工具，智能体直接调",
+   "只覆盖建模布尔预览流程，不是完整 Blender；数字均为作者自测"
+  ],
+  "sources": [
+   {
+    "label": "X：WrongNebula《I rewrote Blender to 1.1mb in Rust》（2026-12-02）",
+    "url": "https://x.com/WrongNebula/status/2128203228391395390"
+   },
+   {
+    "label": "GitHub：wrong-nebula/forma",
+    "url": "https://github.com/wrong-nebula/forma"
+   }
+  ],
+  "subtopic": "3D建模",
+  "tags": [
+   "3D建模",
+   "Rust",
+   "AI智能体"
+  ],
+  "title": "Forma：1.2MB 的 Rust 版无头 Blender，给 AI 智能体用的 3D 建模引擎"
+ },
+ {
+  "category": "开源项目",
+  "core": "蚂蚁集团开源的 6B 设计图像模型，把平面图拆成带透明通道的 RGBA 图层，角色部件可分开做 2D 绑定与动画，MIT 协议。",
+  "date": "2026-12-02",
+  "detail": [
+   {
+    "h": "是什么",
+    "items": [
+     "Ming-Image-0.2-Design 是蚂蚁 inclusionAI 的 60 亿参数扩散模型，专做视觉设计：电商主图、界面草稿、空间渲染，原生输出带透明通道的 RGBA 素材。",
+     "配套的分层分解把一张成图拆成透明图层，0.2 版称细化到了角色部件一级，拆出的部件可直接做 2D 绑定与动画，也可按框抠出指定物体。",
+     "推文附两段演示动图，展示成图拆成多层透明部件的效果。"
+    ]
+   },
+   {
+    "h": "成绩与协议",
+    "items": [
+     "2026-11-25 上架，MIT 协议，可商用、可改、可部署，无收入上限。",
+     "Artificial Analysis 文生图榜 AA-Image-T2I v2.1 开源权重第一，Elo 1095（4936 票），截至 2026-11-25。",
+     "权重在 Hugging Face（inclusionAI/Ming-Image-0.2-Design），推理代码在 GitHub（inclusionAI/Ming-Image）。"
+    ]
+   },
+   {
+    "h": "怎么跑",
+    "items": [
+     "git clone https://github.com/inclusionAI/Ming-Image，pip 安装依赖后 python infer.py --model inclusionAI/Ming-Image-0.2-Design --task text-to-image。",
+     "默认 2048×2048、12 步采样、BF16 精度；分层用 --task layer-decompose，加 --input-image 与 --num-layers 指定层数。",
+     "只想看效果可先用 Hugging Face 上的免费演示，不用自己装。"
+    ]
+   },
+   {
+    "h": "注意",
+    "items": [
+     "可下载的分层权重仍是 0.1 版（Ming-Image-0.1-Design-Layer），0.2 模型卡说的角色级细化，先在自己图上实测再信。",
+     "官方验证的配置是单卡 80GB 显存，普通显卡跑不动；硬件是主要成本，权重本身免费。",
+     "榜单分数为 2026-11-23 的初步评测，不是最终定论。"
+    ]
+   }
+  ],
+  "id": "ming-image-0-2-design-layer",
+  "points": [
+   "平面图拆成透明 RGBA 图层，角色部件可单独抠出做绑定动画",
+   "6B 设计专用模型，2048 像素、原生透明底，榜单开源第一",
+   "本地跑要 80GB 显存；可下载的分层权重仍是 0.1 版"
+  ],
+  "sources": [
+   {
+    "label": "X：Ant Ling《Ming-Image-0.2-Design-Layer is now open source》（2026-12-02）",
+    "url": "https://x.com/AntLingAGI/status/2128099860029259904"
+   },
+   {
+    "label": "GitHub：inclusionAI/Ming-Image",
+    "url": "https://github.com/inclusionAI/Ming-Image"
+   },
+   {
+    "label": "Hugging Face：inclusionAI/Ming-Image-0.2-Design",
+    "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design"
+   }
+  ],
+  "subtopic": "设计资源",
+  "tags": [
+   "图像生成",
+   "设计",
+   "开源模型"
+  ],
+  "title": "Ming-Image-0.2-Design-Layer：平面图拆成可编辑透明图层"
+ },
+ {
   "category": "实用技巧",
   "core": "存十万一年定期，柜台上五句话：要纸质存单、不要理财保险、自己设密码、开通全国通存通兑、不要自动转存。",
   "date": "2026-12-01",
