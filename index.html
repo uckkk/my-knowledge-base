@@ -311,6 +311,71 @@
 <script>
 const ENTRIES = [
  {
+  "category": "开源项目",
+  "core": "KentonNie：生成画面差一口气多半差在爆点，滤镜救不了——真爆点是算出来的。PixelFX 244 种特效全是代码逐帧算、不读一张贴图；EffectCraft 是纯 Rust 的开源版 After Effects；三维场景用 Three.js 搭、Blender MCP 让智能体改光导出。",
+  "date": "2026-12-12",
+  "detail": [
+   {
+    "h": "PixelFX：244 种特效全是代码画的",
+    "items": [
+     "生成的画面差一口气，十有八九差在爆点，滤镜救不了：滤镜是把现成的图案糊上去，换个分辨率发虚、换个帧率跳帧；真爆点是算出来的，每一帧的粒子、火花、光，这一帧重新算一遍。",
+     "PixelFX 把这件事干到极致：244 种特效按 21 类分（火焰、爆炸、水、冰、闪电、近战、法术、暗影、天气、转场等），一张贴图都不读，每一帧的粒子、碎屑、光全靠代码算，循环能无缝接上，任何帧率下都一样；怎么算的进仓库看（patch-gg/pixelfx）。",
+     "打一下还得有人动：特效单独放着像贴纸，真让人觉得打中了靠的是身体——起手说有事要来、接触瞬间定住、被打的往后仰、收招。所以它有 61 个带角色的特效、12 个完整招式，把身体动作和时间一起写死；那个灰色小人是 3D 骨骼渲染成像素的，能扭、能弯、能真转身，姿势按 12fps 顿住、粒子跑满帧率，是手绘精灵的做法。招式的时间轴就是一段代码：export const act = { target: { x: 58 }, poses: [ [-0.55, GUARD]（特效还没开始，人已经在准备）, [-0.3, WIND_UP], [0, CUT, \"snap\"]（接触瞬间定住）, [0.06, FOLLOW_THROUGH, \"snap\"], [0.86, GUARD] ] }。",
+     "核实（2026-12-12 查 GitHub）：patch-gg/pixelfx 12,379 星、JavaScript，仓库简介「244 pixel art effects, every one a small piece of code」，还附一个 Claude Code 技能教你自己做特效。此前第 212 条（16 个动效开源库）已一句话提及它（当时 10,588 星），本条是专篇深挖。"
+    ]
+   },
+   {
+    "h": "EffectCraft：开源版 After Effects",
+    "items": [
+     "EffectCraft 是一整套动效软件，纯 Rust 写的，macOS、Windows、Linux 和浏览器都能跑；308 个内置特效（模糊、调色、扭曲、抠像、遮罩、粒子、下雨、碎裂、水焦散、辉光、回声、文字、转场），想干什么基本都有。",
+     "AE 能干的它都能干：JavaScript 表达式、带景深和光线追踪阴影的 3D 摄像机、出 ProRes 4444 带 alpha 的渲染队列，工程文件还能在 git 里 diff。它占的是 After Effects 那个位置，不是补 AE 的插件（storytold/effectcraft）。",
+     "核实（2026-12-12 查 GitHub）：storytold/effectcraft 9,788 星、Rust，简介「An open-source motion graphics and compositing tool written from scratch in pure Rust」，当日仍在更新。"
+    ]
+   },
+   {
+    "h": "三维场景：Three.js 搭 + Blender MCP 改",
+    "items": [
+     "三维场景用 Three.js 搭：二维生成靠提示词碰运气，三维里每个物体的位置、材质、光源方向都是你定的，要精确运镜的时候稳。",
+     "Blender MCP 让智能体通过 MCP 操作 Blender：你说一句「把这个房间的光改成傍晚」，它去改，改完导出来给 Three.js 用（ahujasid/mcp-for-blender，核实 38,506 星，社区插件、非 Blender 官方）。",
+     "来源：公众号 KentonNie《244 种特效全是代码画的，一张图都不读（中）》，2026-12-12 21:21 发布，系系列中篇；仓库地址原文照录：PixelFX https://github.com/patch-gg/pixelfx ；EffectCraft https://github.com/storytold/effectcraft ；Three.js https://github.com/mrdoob/three.js ；Blender MCP https://github.com/ahujasid/mcp-for-blender 。星数与语言为 2026-12-12 查 GitHub 接口的核实值，原文未给。"
+    ]
+   }
+  ],
+  "id": "pixelfx-effectcraft-daima-te-xiao",
+  "points": [
+   "爆点靠算不靠贴：滤镜换分辨率发虚、换帧率跳帧；PixelFX 244 种特效 21 类全代码逐帧算、不读贴图，循环无缝、任何帧率一致",
+   "打中感靠身体：61 个带角色特效、12 个完整招式，起手—接触定住—后仰—收招的时间轴写死在代码里，姿势 12fps 顿住、粒子满帧率",
+   "EffectCraft 纯 Rust 开源版 AE：308 个内置特效、表达式、3D 摄像机、ProRes 4444 alpha 渲染队列，工程文件能在 git 里 diff"
+  ],
+  "sources": [
+   {
+    "label": "公众号：KentonNie（2026-12-12）",
+    "url": "https://mp.weixin.qq.com/s/fa44accTJ4Lj8WsSSZKCrQ"
+   },
+   {
+    "label": "PixelFX 仓库",
+    "url": "https://github.com/patch-gg/pixelfx"
+   },
+   {
+    "label": "EffectCraft 仓库",
+    "url": "https://github.com/storytold/effectcraft"
+   },
+   {
+    "label": "Blender MCP 仓库",
+    "url": "https://github.com/ahujasid/mcp-for-blender"
+   }
+  ],
+  "subtopic": "网页特效",
+  "tags": [
+   "特效",
+   "开源库",
+   "动效",
+   "像素",
+   "After Effects"
+  ],
+  "title": "244 种特效全是代码画的：PixelFX 不读贴图逐帧算，EffectCraft 是开源版 AE"
+ },
+ {
   "category": "实用技巧",
   "core": "影核so：AI 视频像同一部电影靠的不是后期调色，是开拍前锁死画面风格；风格拆六块写进提示词，倒推用在视频提示词、场景图、风格参考图三处，片尾附完整模板卡。",
   "date": "2026-12-11",
