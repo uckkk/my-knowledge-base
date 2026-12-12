@@ -312,6 +312,63 @@
 const ENTRIES = [
  {
   "category": "开源项目",
+  "core": "公众号图文强推：VoGen 的 Skill 是作者迄今用过做配音最强的 Skill，「不是之一，是唯一」。实物是 vogen-app/skills 仓库的 10 个智能体技能（配音、克隆、情绪、音效、数字人开口、改词、转写），一条命令装进智能体，背后接 VoGen 付费 API。",
+  "date": "2026-12-12",
+  "detail": [
+   {
+    "h": "帖子说了什么",
+    "items": [
+     "标题即全部观点：「VoGen 的 Skill 是迄今为止我用过做配音最牛逼的 Skill，不是之一，是唯一」；话题标签 #skill分享 #语音合成 #ai配音 #vogen。配图三张：两张同文案标题图，一张 VoGen Agent Skills 仓库 README 截图——除截图外没有展开论证，强推是作者个人体验口径。",
+     "账号简介：港中文 PhD，build moely.ai，分享前沿 AI 工具与科研学术干货（账号名页面未抓到）。帖子 2026-12-12 22:06 发布。"
+    ]
+   },
+   {
+    "h": "VoGen Agent Skills 十件套（仓库 README 照录）",
+    "items": [
+     "口号：Create expressive voices. Bring characters to life.（做有表现力的声音，让角色活起来）。十个技能：vogen-setup-api-key 配置并校验 VoGen API 密钥；vogen-voice-library 找音色和对应的 Voice ID；vogen-voice-cloning 用参考音频克隆私有音色；vogen-emotion-library 给 V1 配音找情绪参考；vogen-text-to-speech 用 V2 或 V1 生成语音，V2 稿子先加一段简短的开场指导和重音标记。",
+     "其余五个：vogen-sound-effects 找并下载音效；vogen-talking-avatar 让现成的数字人形象开口说话；vogen-voice-design 用文字描述设计并保存私有音色；vogen-voice-rewrite 替换、插入或删除录音里的词；vogen-speech-to-text 转写音频，可带时间戳。"
+    ]
+   },
+   {
+    "h": "安装与配置 · 核实注记",
+    "items": [
+     "安装一条命令：npx skills add vogen-app/skills。手动装：解压 vogen-skills-2.0.0.zip，把技能文件夹拷到 .agents/skills/（Codex 或 Cursor）或 .claude/skills/（Claude Code），个人安装用主目录下的对应位置；从 1.x 升级时用新的 vogen-* 文件夹替换旧的无前缀文件夹。",
+     "配置：到 vogen.app/app/api-keys 创建密钥并看 API 参考，本地环境变量设 VOGEN_API_KEY；智能体需要能发 HTTP 请求或用终端才能调 VoGen；有定价页 vogen.app/pricing——技能免费装，配音本身走付费 API，条目不写「免费配音」。",
+     "核实（2026-12-13 读 GitHub 仓库 vogen-app/skills 的 README 全文）：与帖子截图逐字一致，Configure 节为截图外补充。作者「最强、唯一」是个人体验，未做横向实测，引用时按推荐口径、不当评测结论。"
+    ]
+   }
+  ],
+  "id": "vogen-agent-skills-pei-yin",
+  "points": [
+   "作者强推口径：VoGen 的 Skill 是其用过做配音最强的，「不是之一，是唯一」——个人体验，非横向评测",
+   "十件套覆盖配音全链：密钥配置、音色库、克隆、情绪参考、V2/V1 配音、音效、数字人开口、音色设计、录音改词、转写带时间戳",
+   "npx skills add vogen-app/skills 一条命令装；技能免费，配音走 VoGen 付费 API（VOGEN_API_KEY）"
+  ],
+  "sources": [
+   {
+    "label": "公众号图文（2026-12-12）",
+    "url": "https://mp.weixin.qq.com/s/y5l2CqrSH4Q-_Y0WjzPLhA"
+   },
+   {
+    "label": "VoGen Agent Skills 仓库",
+    "url": "https://github.com/vogen-app/skills"
+   },
+   {
+    "label": "VoGen 定价",
+    "url": "https://vogen.app/pricing"
+   }
+  ],
+  "subtopic": "语音合成",
+  "tags": [
+   "配音",
+   "语音合成",
+   "智能体技能",
+   "音色克隆"
+  ],
+  "title": "VoGen 配音技能十件套：作者称用过最强的配音 Skill，一条命令装进智能体"
+ },
+ {
+  "category": "开源项目",
   "core": "KentonNie：生成画面差一口气多半差在爆点，滤镜救不了——真爆点是算出来的。PixelFX 244 种特效全是代码逐帧算、不读一张贴图；EffectCraft 是纯 Rust 的开源版 After Effects；三维场景用 Three.js 搭、Blender MCP 让智能体改光导出。",
   "date": "2026-12-12",
   "detail": [
