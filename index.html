@@ -238,6 +238,26 @@
   }
   .back-link:hover{color:var(--accent)}
 
+
+  .mj-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 16px}
+  .mj-search{font:inherit;font-size:14px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;min-width:180px}
+  .mj-count{font-size:13px;color:var(--ink-3)}
+  .mj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:10px}
+  .mj-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;text-align:left;padding:0;font:inherit}
+  .mj-card:hover{border-color:var(--accent-2);box-shadow:0 4px 16px rgba(0,0,0,.07)}
+  .mj-thumb{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);font-family:var(--serif);font-size:34px;font-weight:900;letter-spacing:.04em}
+  .mj-card-body{padding:10px 12px 12px}
+  .mj-no{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.08em}
+  .mj-name{font-size:14.5px;line-height:1.45;color:var(--ink);margin-top:2px}
+  .mj-cat{font-size:12px;color:var(--ink-3);margin-top:4px}
+  .mj-overlay{position:fixed;inset:0;background:rgba(20,18,16,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:20px}
+  .mj-modal{background:#fff;border-radius:16px;max-width:560px;width:100%;max-height:88vh;overflow:auto}
+  .mj-modal-thumb{aspect-ratio:16/8;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.94);font-family:var(--serif);font-size:52px;font-weight:900}
+  .mj-modal-body{padding:22px 26px 26px}
+  .mj-modal-body h3{font-family:var(--serif);font-size:22px;line-height:1.4;margin:4px 0 10px}
+  .mj-modal-body p{font-size:15.5px;line-height:1.85;color:var(--ink-2);margin-bottom:12px}
+  .mj-open{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:9px 22px;font-size:15px;font-weight:600;margin-top:6px}
+  .mj-close{float:right;background:none;border:1px solid var(--line);border-radius:999px;width:32px;height:32px;font-size:16px;cursor:pointer;color:var(--ink-2)}
   .fade{animation:fade .35s ease both}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
@@ -16312,6 +16332,51 @@ function prevNext(id){
     "</div>";
 }
 
+
+const MJ_STYLES = [[1,"电影级日式半写实 3DCG 静态图","半写实国风"],[2,"东方美学-巨植唯美梦幻","半写实国风"],[3,"极端透视武侠美学","半写实国风"],[4,"国风田园生活美学（唯美）","半写实国风"],[5,"日式少女海边落日氛围感","半写实国风"],[6,"新国风玄幻鎏金 CG（仙侠次世代半写实 CG）","半写实国风"],[7,"新国风玄幻鎏金 CG（仙侠次世代半写实 CG）","半写实国风"],[8,"港风唯美胶片氛围","半写实国风"],[9,"鲛人新国风仙气人像，柔光冰晶闪片妆造，电影感写真 CG","半写实国风"],[10,"粒子光效高燃写实，UE5 次世代奇幻 CG，粒子特效电影战斗静帧","半写实国风"],[11,"鎏金碎光梦幻，森系人鱼仙气 CG，丁达尔柔光，电影感梦境 CG","半写实国风"],[12,"鎏金兽耳暖光仙侠 CG，次世代半写实，电影静帧","半写实国风"],[13,"电影感的红金古风","半写实国风"],[14,"中式田园风，柔光唯美光斑","半写实国风"],[15,"中式田园风，柔光唯美漫射光斑，底饱和","半写实国风"],[16,"水墨动漫仙侠","半写实国风"],[17,"硬科幻工业写实装甲","科幻角色暗黑"],[18,"东方玄侠（Xianxia Fantasy）","科幻角色暗黑"],[19,"五行甲木AI角色","科幻角色暗黑"],[20,"数字肖像3D写实OC渲染","科幻角色暗黑"],[21,"西幻AI角色","科幻角色暗黑"],[22,"3D写实CG","科幻角色暗黑"],[23,"中式+西方，黑金3D写实角色","科幻角色暗黑"],[24,"暗黑奇幻：2.5D半写实暗调数字绘画","科幻角色暗黑"],[25,"废土+柴油朋克","科幻角色暗黑"],[26,"圣骸神权|魂系暗黑圣神巴洛克","科幻角色暗黑"],[27,"废土巨构|油画质感超现实末日地貌","科幻角色暗黑"],[28,"哥特暗黑超现实油画|奇幻场景","科幻角色暗黑"],[29,"东方美学|水墨氤氲|新中式唯美意境","科幻角色暗黑"],[30,"国风玄幻|清透唯美仙气半写实CG","科幻角色暗黑"],[31,"国风玄幻|清透唯美仙气半写实CG","科幻角色暗黑"],[32,"唯美国风仙侠CG|高颜值次世代半写实","科幻角色暗黑"],[33,"西幻神话|鎏金神圣奇幻场景CG","科幻角色暗黑"],[34,"机械硬核|超写实工业科幻角色","科幻角色暗黑"],[35,"电影级广域概念场景","场景写实人像"],[36,"超写实场景概念","场景写实人像"],[37,"电影级写实场景","场景写实人像"],[38,"电影级写实","场景写实人像"],[39,"电影级写实","场景写实人像"],[40,"高细节写实","场景写实人像"],[41,"高细节写实","场景写实人像"],[42,"美式复古电影写实","场景写实人像"],[43,"电影级高细节写实CG","场景写实人像"],[44,"电影级高细节写实CG","场景写实人像"],[45,"写实人像","场景写实人像"],[46,"写实人像","场景写实人像"],[47,"极致风格：写实人像","场景写实人像"],[48,"3D写实人像（超写实+光影）","场景写实人像"],[49,"极致风格：超写实人像","场景写实人像"],[50,"现代轻奢时尚半写实人物","场景写实人像"],[51,"极致风格：高质感时尚人像","场景写实人像"],[52,"极致风格：高质感时尚大片","场景写实人像"],[53,"电影级暗黑神话","IP机甲"],[54,"中式IP写实国潮","IP机甲"],[55,"潮流IP写实3D","IP机甲"],[56,"Q版3D写实IP","IP机甲"],[57,"3D国潮IP建模","IP机甲"],[58,"潮玩IP","IP机甲"],[59,"潮流IP","IP机甲"],[60,"盲盒IP","IP机甲"],[61,"毛绒盲盒","IP机甲"],[62,"盲盒手办","IP机甲"],[63,"盲盒手办","IP机甲"],[64,"复古未来主义","IP机甲"],[65,"复古未来主义","IP机甲"],[66,"废土朋克机甲","IP机甲"],[67,"机械甲片机甲","IP机甲"],[68,"机械甲片机甲","IP机甲"],[69,"中式美学|国风武侠意境","中式东方"],[70,"中式美学|古典武侠写实古风静帧","中式东方"],[71,"中式美学|写实国风神话人像（电影感古风写真）丁达尔林间碎光","中式东方"],[72,"中式美学|超现实新中式人物概念","中式东方"],[73,"中式美学|超现实新中式山水意境","中式东方"],[74,"中式美学|超现实国风极简意境","中式东方"],[75,"中式美学|复古怀旧","中式东方"],[76,"东方美学|敦煌","中式东方"],[77,"东方美学|敦煌","中式东方"],[78,"东方美学|敦煌","中式东方"],[79,"东方美学|敦煌飞天","中式东方"],[80,"东方美学|敦煌","中式东方"],[81,"东方美学|新中式古风","中式东方"],[82,"东方美学|新中式古风","中式东方"],[83,"中式美学|唐装","中式东方"],[84,"中式美学|唐装","中式东方"],[85,"中式美学|京剧","中式东方"],[86,"中式美学|京剧","中式东方"],[87,"中式美学|京剧","中式东方"],[88,"中式美学|京剧","中式东方"],[89,"中式美学|京剧","中式东方"],[90,"中式美学|非遗","中式东方"],[91,"中式美学|非遗","中式东方"],[92,"中式美学|非遗","中式东方"],[93,"中式美学|非遗","中式东方"],[94,"中式美学|非遗","中式东方"],[95,"中式美学|非遗","中式东方"],[96,"中式美学|非遗","中式东方"],[97,"中式美学|非遗","中式东方"],[98,"中式美学|非遗","中式东方"],[99,"中式美学|非遗","中式东方"],[100,"中式美学|非遗","中式东方"],[101,"中式美学|非遗","中式东方"],[102,"中式美学|非遗","中式东方"],[103,"中式美学|非遗","中式东方"],[104,"中式美学|非遗","中式东方"],[105,"中式美学|非遗","中式东方"],[106,"中式美学|非遗","中式东方"],[107,"中式美学|非遗","中式东方"],[108,"中式美学|非遗","中式东方"],[109,"中式美学|非遗","中式东方"],[110,"中式美学|非遗","中式东方"],[111,"中式美学|非遗","中式东方"],[115,"中式美学|非遗","中式东方"],[116,"中式美学|非遗","中式东方"],[117,"中式美学|非遗","中式东方"],[118,"中式美学|非遗","中式东方"],[119,"中式美学|非遗","中式东方"],[120,"中式美学|非遗","中式东方"],[121,"中式美学|非遗","中式东方"],[122,"中式美学|非遗","中式东方"],[123,"中式美学|非遗","中式东方"],[124,"暗黑奇幻","暗黑西幻废土"],[125,"暗黑奇幻","暗黑西幻废土"],[126,"暗黑奇幻","暗黑西幻废土"],[127,"暗黑奇幻","暗黑西幻废土"],[128,"暗黑奇幻","暗黑西幻废土"],[129,"暗黑奇幻","暗黑西幻废土"],[130,"西幻","暗黑西幻废土"],[131,"西幻","暗黑西幻废土"],[132,"西幻","暗黑西幻废土"],[133,"西幻","暗黑西幻废土"],[135,"废土末日","暗黑西幻废土"],[136,"废土末日","暗黑西幻废土"],[137,"废土末日","暗黑西幻废土"],[138,"废土末日","暗黑西幻废土"],[139,"废土","暗黑西幻废土"],[140,"废土末日","暗黑西幻废土"],[141,"废土末日","暗黑西幻废土"],[142,"废土","暗黑西幻废土"],[191,"Lo-fi DV／怀旧复古家用录像","尾段"],[198,"暗黑奇幻影视概念场景","尾段"],[199,"东方玄侠|十二骨凤羽扇的绯凤公主","尾段"],[200,"东方玄侠|银白战甲与白虎圣兽之力","尾段"]];
+const MJ_GRAD = {"半写实国风":"linear-gradient(135deg,#7a4a2b,#c98a4b)","科幻角色暗黑":"linear-gradient(135deg,#23272f,#4a5568)","场景写实人像":"linear-gradient(135deg,#5b4a68,#9a7ba8)","IP机甲":"linear-gradient(135deg,#14532d,#3f9d63)","中式东方":"linear-gradient(135deg,#7f1d1d,#c0392b)","暗黑西幻废土":"linear-gradient(135deg,#3b2f2f,#8a6d3b)","尾段":"linear-gradient(135deg,#1e3a5f,#3a6ea5)"};
+function mjGallery(){
+  const cats = ["全部", ...new Set(MJ_STYLES.map(x => x[2]))];
+  return '<div class="detail-sec"><h3>风格画廊（142 个，点击卡片看详情）</h3>' +
+    '<div class="mj-tools"><input class="mj-search" id="mjSearch" type="text" placeholder="搜风格名或编号" autocomplete="off">' +
+    cats.map((c,i) => '<button class="chip' + (i===0?" active":"") + '" data-mj-cat="' + esc(c) + '" type="button">' + esc(c) + "</button>").join("") +
+    '<span class="mj-count" id="mjCount"></span></div><div class="mj-grid" id="mjGrid"></div></div>';
+}
+function mjBind(){
+  const grid = document.getElementById("mjGrid"); if(!grid) return;
+  let cat = "全部", q = "";
+  function draw(){
+    const list = MJ_STYLES.filter(x => (cat==="全部" || x[2]===cat) && (!q || x[1].includes(q) || String(x[0])===q));
+    document.getElementById("mjCount").textContent = list.length + " 个风格";
+    grid.innerHTML = list.map(x =>
+      '<button class="mj-card" type="button" data-mj-no="' + x[0] + '"><div class="mj-thumb" style="background:' + MJ_GRAD[x[2]] + '">' + String(x[0]).padStart(3,"0") + "</div>" +
+      '<div class="mj-card-body"><div class="mj-no">NO.' + String(x[0]).padStart(3,"0") + '</div><div class="mj-name">' + esc(x[1]) + '</div><div class="mj-cat">' + esc(x[2]) + "</div></div></button>"
+    ).join("");
+    grid.querySelectorAll("[data-mj-no]").forEach(b => b.addEventListener("click", () => mjOpen(+b.getAttribute("data-mj-no"))));
+  }
+  document.querySelectorAll("[data-mj-cat]").forEach(b => b.addEventListener("click", () => {
+    cat = b.getAttribute("data-mj-cat");
+    document.querySelectorAll("[data-mj-cat]").forEach(x => x.classList.toggle("active", x===b));
+    draw();
+  }));
+  document.getElementById("mjSearch").addEventListener("input", ev => { q = ev.target.value.trim(); draw(); });
+  draw();
+}
+function mjOpen(no){
+  const x = MJ_STYLES.find(v => v[0]===no); if(!x) return;
+  const ov = document.createElement("div"); ov.className = "mj-overlay";
+  ov.innerHTML = '<div class="mj-modal"><div class="mj-modal-thumb" style="background:' + MJ_GRAD[x[2]] + '">' + String(x[0]).padStart(3,"0") + "</div>" +
+    '<div class="mj-modal-body"><button class="mj-close" type="button" aria-label="关闭">×</button>' +
+    '<div class="mj-no">NO.' + String(x[0]).padStart(3,"0") + " · " + esc(x[2]) + "</div><h3>" + esc(x[1]) + "</h3>" +
+    "<p>原文档这一节含示例图、完整提示词与多套 P 值参数。用法：提示词对照示例理解画面构成；多套参数先看效果，挑与目标画面最接近的一套，不要叠加。</p>" +
+    "<p>P 值不生效依次查：平台是否支持个人 P 值与参数写法、模型通道版本是否匹配、profile 是否旧版或已删除；第三方有效官网无效时，以官网同版本复测为准。新版模型可能漂移，成片必要时回退到该 P 值适配的旧版本（如 V8.2）。</p>" +
+    "<p>文档标注仅供学习交流、禁止二次分发，示例图、提示词与 P 值不在本站展示，点下面回原文档对应编号节查看（需访问密码）。</p>" +
+    '<a class="mj-open" href="https://my.feishu.cn/docx/WMcidpEWPoh8RixzbuOczgKgnob" target="_blank" rel="noopener noreferrer">打开原文档查 NO.' + String(x[0]).padStart(3,"0") + "</a></div></div>";
+  ov.addEventListener("click", ev => { if(ev.target===ov) ov.remove(); });
+  ov.querySelector(".mj-close").addEventListener("click", () => ov.remove());
+  document.body.appendChild(ov);
+}
+
 function renderEntry(id){
   const e = ENTRIES.find(x => x.id === id);
   if(!e){ renderList(); return; }
@@ -16323,7 +16388,8 @@ function renderEntry(id){
     '<p class="lead">' + hl(e.core) + "</p>" +
     '<ul class="points">' + e.points.slice(0, 3).map(p => "<li>" + hl(p) + "</li>").join("") + "</ul>" +
     (e.video ? '<div class="video-box" id="videoBox"><img src="' + esc(e.video.replace(/\.mp4$/, ".jpg")) + '" alt="原视频封面" loading="lazy"><button class="video-play" id="videoPlay" type="button">▶ 播放原视频</button></div>' : "") +
-    (e.detail ? e.detail.map(sec =>
+    (e.id === "mj-fenggehua-p-zhi-ku-jingxuan" ? mjGallery() : "") +
+    (e.detail ? e.detail.filter(sec => !(e.id === "mj-fenggehua-p-zhi-ku-jingxuan" && sec.h.startsWith("风格索引"))).map(sec =>
       '<div class="detail-sec"><h3>' + esc(sec.h) + '</h3><ul class="sec-list">' +
       sec.items.map(i => "<li>" + hl(i) + "</li>").join("") + "</ul></div>"
     ).join("") : "") +
@@ -16332,6 +16398,7 @@ function renderEntry(id){
     prevNext(id) +
     '<a class="back-link" id="backLink">← 返回列表</a></div>';
   document.getElementById("backLink").addEventListener("click", () => { location.hash = "#/"; });
+  mjBind();
   const vp = document.getElementById("videoPlay");
   if(vp) vp.addEventListener("click", () => {
     const box = document.getElementById("videoBox");
