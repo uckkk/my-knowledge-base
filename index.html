@@ -331,6 +331,76 @@
 <script>
 const ENTRIES = [
  {
+  "category": "开源项目",
+  "core": "浏览器版 Nanite：单场景 1.07 亿三角形、5 个世界共 2.53 亿，显存只占 36–56 MB，稳态 787 FPS，零后端、静态文件流式加载，Apache-2.0 开源可直接逛演示。",
+  "date": "2026-12-15",
+  "detail": [
+   {
+    "h": "是什么",
+    "items": [
+     "ericflo/webgpu-virtual-mesh：WebGPU 虚拟化微多边形几何引擎，思路对标虚幻引擎 Nanite——不把整场景塞进显存，也不做粗粒度整模型 LOD 跳变。",
+     "做法：离线把网格切成约 128 个三角形一簇的微集群有向无环图，运行时只流式加载当前相机像素真正需要的簇，进一个有界的 GPU 显存池。",
+     "作者 Eric Florenzano（@ericflo）借助 Gemini 连续自动迭代 54 轮做出（视频说法）；仓库 330 星、Apache-2.0，2026-12-10 仍在更新（GitHub 接口核实）。"
+    ]
+   },
+   {
+    "h": "实测数字（作者自报，README）",
+    "items": [
+     "规模：单世界 1.0748 亿三角形，5 个摄影测量与博物馆激光扫描世界合计 2.532 亿；显存池 36–56 MB，未压缩约 3.6 GB。",
+     "帧率：稳态 787 FPS（1.27 毫秒），动态飞行 609.8 FPS，主线程 CPU 中位 0.97 毫秒，零卡顿零丢弃。",
+     "保真：与全精度 LOD-0 对比 SSIM 0.9921，6 个视角里 1 个逐像素完全一致，零裂缝。"
+    ]
+   },
+   {
+    "h": "零后端怎么做到",
+    "items": [
+     "第 54 轮把自研的 8 线程动态流式服务器整体删掉（删 6654 行代码），改成离线打包的静态文件加普通 HTTP/2 范围请求按需取分片。",
+     "结果反而更好：稳态帧率比动态服务器版高 14.5%，纹理换 AVIF 后小 51.2%，真实网络加载快 7.7 倍（2.75 秒）。",
+     "冷启动一个世界只并行取 2 个静态文件；引擎在 src/engine/ 可作独立库用，自己的网格也能打包进去。"
+    ]
+   },
+   {
+    "h": "去哪逛",
+    "items": [
+     "在线演示：webgpu-virtual-mesh.neuralcolumn.com，5 个世界可切换，Chrome、Edge 等支持 WebGPU 的浏览器直接开。",
+     "演示里按 1–6 或 F 看 GPU 内部：分屏对比全精度、微集群彩色马赛克、冻结相机看剔除范围。",
+     "另有 23 分钟讲解片与 54 轮迭代交互报告，都在演示站上；源码 github.com/ericflo/webgpu-virtual-mesh。"
+    ]
+   }
+  ],
+  "id": "webgpu-virtual-mesh-yi-yi-sanjiaoxing",
+  "points": [
+   "单场景 1.07 亿三角形、5 世界 2.53 亿，显存 36–56 MB，稳态 787 FPS",
+   "零后端：静态文件加 HTTP/2 范围请求流式加载，比自研服务器还快 14.5%",
+   "Apache-2.0 开源，演示站直接逛，引擎可作独立库、能打包自己的网格"
+  ],
+  "sources": [
+   {
+    "label": "GitHub 仓库 ericflo/webgpu-virtual-mesh",
+    "url": "https://github.com/ericflo/webgpu-virtual-mesh"
+   },
+   {
+    "label": "在线演示",
+    "url": "https://webgpu-virtual-mesh.neuralcolumn.com/"
+   },
+   {
+    "label": "JS玩AI 视频号原片（2026-12-06）",
+    "url": "https://weixin.qq.com/sph/AP3oN0dY5K"
+   }
+  ],
+  "subtopic": "网页特效",
+  "tags": [
+   "WebGPU",
+   "虚拟几何",
+   "Nanite",
+   "微集群",
+   "零后端",
+   "开源引擎"
+  ],
+  "title": "webgpu-virtual-mesh：浏览器塞进 1.07 亿三角形，显存 36–56 MB 跑 787 FPS",
+  "video": "videos/webgpu-virtual-mesh-yi-yi-sanjiaoxing.mp4"
+ },
+ {
   "category": "实用技巧",
   "core": "三招治 AI 平庸：先立评判标准再干活并自评打分；先给合格答案再切换顶尖从业者视角出对比表；盲点雷达扫致命盲点（原视频未展开）。",
   "date": "2026-12-15",
