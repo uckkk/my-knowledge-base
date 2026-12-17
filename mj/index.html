@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MJ 风格化 P 值库</title>
+<meta name="description" content="Midjourney 风格化 P 值库：风格条目、提示词与案例，按图查找，一键复制。">
+<meta name="theme-color" content="#101012">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e6c67a'/%3E%3Ctext x='16' y='22' font-size='18' font-family='monospace' font-weight='700' text-anchor='middle' fill='%23101012'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="./"><span class="logo"></span>P 值库 <em id="count"></em></a>
+  <div class="search" role="search">
+    <svg class="ic"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="搜索风格、标签、P 值或提示词" autocomplete="off" spellcheck="false" aria-label="搜索">
+    <button id="q-clear" class="q-clear" type="button" hidden aria-label="清空搜索">×</button>
+    <kbd class="q-kbd">⌘K</kbd>
+  </div>
+  <div class="top-right">
+    <button id="btn-info" class="ghost" type="button">说明</button>
+    <span class="sync"><i></i><span id="sync"></span></span>
+  </div>
+</header>
+
+<nav class="chips" id="chips" aria-label="筛选"></nav>
+<div class="status" id="status" hidden></div>
+<main class="grid" id="grid"></main>
+<div class="empty" id="empty" hidden></div>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="d-title">
+    <div class="d-head"><span id="d-pos"></span><button id="d-close" type="button" data-close aria-label="关闭">×</button></div>
+    <div class="d-body">
+      <h2 class="d-title" id="d-title"></h2>
+      <p class="d-sub" id="d-sub"></p>
+      <div id="d-img-wrap">
+        <a class="d-img" id="d-link" href="#" target="_blank" rel="noopener" title="在新标签页打开原图">
+          <img id="d-main" alt="">
+          <span class="d-count" id="d-count"></span>
+        </a>
+        <div class="d-cap" id="d-cap"></div>
+        <div class="d-thumbs" id="d-thumbs"></div>
+      </div>
+      <section class="sec" id="d-pv-sec"><h3><span>P 值</span><span>点一下复制</span></h3><div id="d-pvals"></div></section>
+      <section class="sec" id="d-prompt-sec"><h3><span>提示词</span></h3><div id="d-prompts"></div></section>
+      <section class="sec" id="d-tag-sec"><h3><span>标签</span><span>点一下搜索</span></h3><div class="tags" id="d-tags"></div></section>
+      <section class="sec" id="d-note-sec"><div class="notes" id="d-notes"></div></section>
+    </div>
+    <div class="d-foot">
+      <button id="d-prev" type="button"><svg class="ic"><use href="#i-arrow-l"/></svg><span></span></button>
+      <button id="d-next" type="button"><span></span><svg class="ic"><use href="#i-arrow-r"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="info" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="info-title">
+    <button class="x" id="info-close" type="button" data-close aria-label="关闭">×</button>
+    <h2 id="info-title">说明</h2>
+    <div id="info-body"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
