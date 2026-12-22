@@ -333,6 +333,74 @@
 <script>
 const ENTRIES = [
  {
+  "category": "实用技巧",
+  "core": "LTX Alpha Gen v2：从任意视频抠出选定主体，一次 API 调用返回灰度遮罩 MP4 加 ProRes 4444 直通 alpha 抠像，头发、柔边、运动模糊保留半透明；v2 新增最多 5 帧粗遮罩指定保留谁，保留最高 10bit 与 HDR 信号。",
+  "date": "2026-12-22",
+  "detail": [
+   {
+    "h": "是什么（官方 X 帖口径）",
+    "items": [
+     "LTX.io 官方 2026-12-21 发布 Alpha Gen v2：从任意视频中抠出选定的主体，一次 API 调用完成",
+     "返回两份产物：灰度遮罩 MP4，以及 ProRes 4444 直通 alpha 的抠像成品，可直接进后期合成",
+     "头发、柔边、运动模糊处的半透明会被保留，不是硬边二值遮罩",
+     "与站内周报条目《LTX AlphaGen：从成片抽遮罩》是同一工具的初版记录（当时单次最长 10 秒、云端节点手动接线）；这条是 v2 的接口化更新"
+    ]
+   },
+   {
+    "h": "v2 新增（第三方页面核实，官方口径以 X 帖为准）",
+    "items": [
+     "v2 于 2026-12-15 上线同一接口 POST /v2/video-alpha-gen（该接口 11 月 10 日首发），不用换调用方式",
+     "新增 keyframes 字段：用最多 5 帧粗遮罩指定要保留的主体，多人画面里指明抠谁",
+     "抠像保留输入位深最高 10bit 与 HDR PQ/HLG 信号，alpha 为 10bit；遮罩 MP4 仍为 8bit 灰度",
+     "保留真实帧率，含 23.976 与可变帧率；上传上限由 200MB 提到 2GB"
+    ]
+   },
+   {
+    "h": "价格与限制（第三方页面核实）",
+    "items": [
+     "按输入短边计费：每秒 0.10 美元（不超过 1080p）、0.25 美元（不超过 1440p）、1.00 美元（4K）",
+     "帧数上限：1080p 最多 3072 帧、4K 最多 720 帧，长片要先切段",
+     "ProRes 文件体积大：1080p 约每秒 42MB、4K 约每秒 172MB，下载与存储要预留空间",
+     "截至 2026-12-16 无独立质量基准，抠像质量只有官方演示，正式管线前先拿自己的素材小样验证"
+    ]
+   }
+  ],
+  "id": "ltx-alpha-gen-v2-kouxiang",
+  "points": [
+   "一次调用出灰度遮罩加 ProRes 4444 直通 alpha",
+   "最多 5 帧粗遮罩指定保留主体，半透明边缘保留",
+   "1080p 每秒 0.10 美元，4K 每秒 1 美元"
+  ],
+  "sources": [
+   {
+    "label": "LTX.io 官方 X 帖《LTX Alpha Gen v2》（2026-12-21 发布，点赞 114、收藏 97、浏览 8917、转发 9、评论 7）",
+    "url": "https://x.com/ltx_io/status/2135072785378734490"
+   },
+   {
+    "label": "第三方核实：OrcaRouter 博客（v2 上线日期、keyframes、位深与帧率）",
+    "url": "https://www.orcarouter.ai/blog/ltx-alpha-gen-v2-mask-guided-mattes"
+   },
+   {
+    "label": "第三方核实：DeepInfra LTX-AlphaGen 页面（价格与帧数上限）",
+    "url": "https://deepinfra.com/Lightricks/LTX-AlphaGen"
+   },
+   {
+    "label": "第三方核实：fal.ai LTX VFX 页面",
+    "url": "https://fal.ai/ltx-vfx"
+   }
+  ],
+  "subtopic": "AI视频",
+  "tags": [
+   "LTX",
+   "抠像",
+   "alpha遮罩",
+   "ProRes",
+   "视频后期",
+   "API"
+  ],
+  "title": "LTX Alpha Gen v2：一次调用抠出选定主体，出灰度遮罩加 ProRes 直通 alpha"
+ },
+ {
   "category": "财富与成长",
   "core": "把水果干、坚果先摆进创意模具，再用裱花袋倒入融化巧克力，凝固脱模装盒；作者称国外有人足不出户把手工巧克力做成微型事业、流程标准化便于出货复刻，但配方温度成本售价销量全没给，只能当选品灵感。",
   "date": "2026-12-22",
