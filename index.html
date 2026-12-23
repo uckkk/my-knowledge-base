@@ -210,6 +210,81 @@
     line-height:1;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s ease}
   #toTop.show{opacity:1;pointer-events:auto}
   #toTop:hover{color:var(--accent);border-color:var(--accent-2)}
+
+  /* ===== H 左栏目录+右画廊（2026-12-23，用户选定） ===== */
+  .page{display:flex;align-items:flex-start;max-width:1500px;margin:0 auto}
+  aside{width:236px;flex:none;position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:none;
+    display:block;padding:26px 18px;border-right:1px solid var(--line);border-bottom:0;background:transparent;backdrop-filter:none}
+  aside::-webkit-scrollbar{display:none}
+  .site-title{font-size:19px;display:block;margin-bottom:4px}
+  .search-box{max-width:none;margin:16px 0 4px}
+  #search{border-radius:9px;padding:7px 34px 7px 35px;background:var(--panel2)}
+  .nav-label{display:block;font-size:11px;letter-spacing:.18em;color:var(--ink-3);margin:20px 0 8px}
+  .nav-all,.nav-cat-name{display:flex;justify-content:space-between;align-items:center;width:100%;
+    font-size:13.5px;color:var(--ink-2);border:0;border-radius:7px;padding:6px 9px;background:none}
+  .nav-all:hover,.nav-cat-name:hover{background:var(--panel2);color:var(--ink)}
+  .nav-all.active,.nav-cat-name.active{background:var(--accent);color:#141310;font-weight:600}
+  .nav-all.active .nav-count,.nav-cat-name.active .nav-count{opacity:.6}
+  .nav-tree{display:block;overflow:visible;padding:0}
+  .nav-cat{display:block}
+  main{flex:1;min-width:0;padding:26px 22px 80px}
+  .fade>*{max-width:880px;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .fade>.gallery-grid,.fade>.list-head{max-width:none}
+  .list-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .list-head h1{font-size:21px;font-weight:700;line-height:1.4}
+  .list-head .lh-stat{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+  .list-head .lh-digest{font-size:13px;cursor:pointer;color:var(--accent)}
+  .list-head .lh-digest:hover{text-decoration:underline}
+  .gallery-grid{grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:1150px){.gallery-grid{grid-template-columns:repeat(3,1fr)}}
+  .tile{min-width:0;aspect-ratio:auto;overflow:visible;background:none;contain-intrinsic-inline-size:auto 160px;contain-intrinsic-block-size:auto 280px}
+  .tile-media{position:relative;aspect-ratio:4/3.4;border-radius:12px;overflow:hidden;background:var(--panel2)}
+  .tile-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .tile:hover .tile-media img{transform:scale(1.04)}
+  .tile .cap{padding:36px 12px 11px}
+  .tile h3{font-size:14px;line-height:1.42;margin:0;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tile-meta{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin:8px 2px 0;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tile-media.textcard{padding:34px 14px 13px;border:1px solid var(--line)}
+  .tile-media.textcard::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(420px 220px at 85% -10%,rgba(230,198,122,.14),transparent 60%)}
+  .tile-media.textcard.tv1::before{background:radial-gradient(420px 220px at -10% 110%,rgba(255,255,255,.09),transparent 60%)}
+  .tile-media.textcard.tv2::before{background:radial-gradient(380px 200px at 50% 115%,rgba(230,198,122,.10),transparent 60%)}
+  .tc-title{position:relative;font-family:var(--serif);font-size:16.5px;font-weight:700;line-height:1.48;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .tc-core{position:relative;font-size:12.5px;line-height:1.7;color:var(--ink-2);margin-top:8px;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tc-points{position:relative;list-style:none;margin-top:10px}
+  .tc-points li{font-size:11.5px;color:var(--ink-3);line-height:1.6;padding-left:11px;position:relative;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .tc-points li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+  .tc-实用技巧{background:linear-gradient(155deg,#12303a,#0b1e26)}
+  .tc-AI与商业化{background:linear-gradient(155deg,#33240f,#211708)}
+  .tc-开源项目{background:linear-gradient(155deg,#0f2b1c,#081a10)}
+  .tc-生活{background:linear-gradient(155deg,#33141f,#1d0b12)}
+  .tc-技术周报{background:linear-gradient(155deg,#241d3a,#171226)}
+  .tc-财富与成长{background:linear-gradient(155deg,#2e2a10,#1b1808)}
+  @media(max-width:760px){
+    .page{flex-direction:column}
+    aside{position:static;width:100%;height:auto;padding:16px 12px 6px;border-right:0;overflow:visible}
+    .site-title{display:inline-block;font-size:17px}
+    .search-box{margin:12px 0 10px}
+    .nav-label{display:none}
+    aside .nav-all{display:inline-flex;width:auto;border:1px solid var(--line);border-radius:999px;
+      padding:4px 12px;margin:0 6px 8px 0;font-size:12.5px}
+    .nav-tree{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+    .nav-tree::-webkit-scrollbar{display:none}
+    .nav-tree .nav-label{display:none}
+    .nav-tree .nav-all,.nav-tree .nav-cat-name{width:auto;flex:none;border:1px solid var(--line);
+      border-radius:999px;padding:4px 12px;font-size:12.5px;white-space:nowrap}
+    .nav-cat{flex:none}
+    main{padding:10px 12px 56px;width:100%}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);gap:9px}
+    .tc-title{font-size:14.5px;-webkit-line-clamp:2}
+    .tc-points{display:none}
+    .tile h3{font-size:13px}
+  }
 </style>
 </head>
 <body>
@@ -218,10 +293,10 @@
     <span class="site-title" id="homeLink">我的知识库</span>
     <div class="search-box">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input id="search" type="text" placeholder="搜索标题、正文、标签" autocomplete="off" aria-label="搜索">
+      <input id="search" type="text" placeholder="搜索标题、正文" autocomplete="off" aria-label="搜索">
       <button id="clearBtn" type="button" aria-label="清除">×</button>
     </div>
-    <div class="nav-label">目录</div>
+    <div class="nav-label">入口</div>
     <a class="nav-all" href="mj/" style="text-decoration:none;box-sizing:border-box">MJ 风格化 P 值库<span aria-hidden="true">↗</span></a>
     <a class="nav-all" href="te-xiao/" style="text-decoration:none;box-sizing:border-box">特效视频墙<span aria-hidden="true">↗</span></a>
     <a class="nav-all" href="shengtu/" style="text-decoration:none;box-sizing:border-box">生图提示词墙<span aria-hidden="true">↗</span></a>
@@ -19290,20 +19365,25 @@ function currentRoute(){
 }
 
 function renderNav(){
-  const onList = currentRoute().type === "list";
-  const cats = categories();
+  const route = currentRoute();
+  const onList = route.type === "list";
+  const cats = categories().sort((a,b) => ENTRIES.filter(e=>e.category===b).length - ENTRIES.filter(e=>e.category===a).length);
   const issues = weeklyIssues();
-  const weekBtn = issues.length ? '<button class="nav-all" data-weekly="1">周报列表<span class="nav-count">' + issues.length + ' 期</span></button>' : "";
-  let html = '<button class="nav-all" data-actions="1" style="font-weight:700;color:var(--accent)">我的行动页</button>' +
-    '<a class="nav-all" href="/monitor/" style="font-weight:700;color:var(--accent);text-decoration:none">监控入口</a>' +
-    '<a class="nav-all" href="/design/" style="font-weight:700;color:var(--accent);text-decoration:none">设计效果页</a>' +
-    '<a class="nav-all" href="/samples/" style="font-weight:700;color:var(--accent);text-decoration:none">爆款样本库</a>' +
-    '<button class="nav-all' + (onList && activeCat === "全部" ? " active" : "") + '" data-all="1">全部条目<span class="nav-count">' + ENTRIES.length + "</span></button>" + weekBtn;
+  const freshN = ENTRIES.filter(e => e.date >= freshCut()).length;
+  let html = '<button class="nav-all' + (route.type==="actions" ? " active" : "") + '" data-actions="1">我的行动页</button>' +
+    '<a class="nav-all" href="/monitor/" style="text-decoration:none">监控入口</a>' +
+    '<a class="nav-all" href="/design/" style="text-decoration:none">设计效果页</a>' +
+    '<a class="nav-all" href="/samples/" style="text-decoration:none">爆款样本库</a>' +
+    '<div class="nav-label">分类</div>' +
+    '<button class="nav-all' + (onList && activeCat === "全部" && !freshOnly ? " active" : "") + '" data-all="1">全部条目<span class="nav-count">' + ENTRIES.length + "</span></button>";
   cats.forEach(c => {
     const n = ENTRIES.filter(e => e.category === c).length;
     html += '<div class="nav-cat">' +
-      '<button class="nav-cat-name' + (onList && activeCat === c ? " active" : "") + '" data-cat="' + esc(c) + '">' + esc(c) + '<span class="nav-count">' + n + "</span></button></div>";
+      '<button class="nav-cat-name' + (onList && activeCat === c && !freshOnly ? " active" : "") + '" data-cat="' + esc(c) + '">' + esc(c) + '<span class="nav-count">' + n + "</span></button></div>";
   });
+  html += '<div class="nav-label">周报</div>' +
+    (issues.length ? '<button class="nav-all' + (route.type==="weekly" || route.type==="issue" ? " active" : "") + '" data-weekly="1">周报列表<span class="nav-count">' + issues.length + ' 期</span></button>' : "") +
+    '<button class="nav-all' + (onList && freshOnly ? " active" : "") + '" data-fresh="1">本周新增<span class="nav-count">' + freshN + "</span></button>";
   navTree.innerHTML = html;
   navTree.querySelector("[data-actions]").addEventListener("click", () => { location.hash = "#/a"; render(); });
   navTree.querySelector("[data-all]").addEventListener("click", () => {
@@ -19312,6 +19392,10 @@ function renderNav(){
   });
   const wkBtn = navTree.querySelector("[data-weekly]");
   if(wkBtn) wkBtn.addEventListener("click", () => { location.hash = "#/w"; render(); });
+  navTree.querySelector("[data-fresh]").addEventListener("click", () => {
+    freshOnly = !freshOnly;
+    location.hash = "#/"; render();
+  });
   navTree.querySelectorAll("[data-cat]").forEach(b => b.addEventListener("click", () => {
     activeCat = b.getAttribute("data-cat");
     freshOnly = false;
@@ -19332,20 +19416,25 @@ function coverFor(e){
   if(e.video) return e.video.replace(/\.mp4$/, ".jpg");
   return null;
 }
-function tileHtml(e){
+function tileHtml(e, ctx){
   const no = entryNo(e), cover = coverFor(e);
-  const kicker = esc(e.category) + " / " + esc(e.subtopic) + " · " + fmtDate(e.date);
-  const cap = '<div class="cap"><div class="k">' + kicker + "</div>" +
-    (cover ? "<h3>" + hl(e.title) + "</h3>" : "") +
-    '<p class="core">' + hl(e.core) + "</p></div>";
   const badges = '<span class="no">#' + no + "</span>" + (e.video ? '<span class="vid">▶ 视频</span>' : "");
+  const metaText = (ctx && ctx !== "全部")
+    ? esc(e.subtopic) + " · " + fmtDate(e.date).slice(5)
+    : esc(e.category) + " · " + esc(e.subtopic) + " · " + fmtDate(e.date).slice(5);
+  const meta = '<div class="tile-meta">' + metaText + "</div>";
   if(cover){
-    return '<article class="tile" data-open="' + esc(e.id) + '">' +
-      '<img src="' + esc(cover) + '" alt="" loading="lazy" decoding="async">' + badges + cap + "</article>";
+    return '<article class="tile" data-open="' + esc(e.id) + '"><div class="tile-media">' +
+      '<img src="' + esc(cover) + '" alt="" loading="lazy" decoding="async">' + badges +
+      '<div class="cap"><h3>' + hl(e.title) + "</h3></div></div>" + meta + "</article>";
   }
-  return '<article class="tile textcard tc-' + esc(e.category) + '" data-open="' + esc(e.id) + '" data-ghost="' + no + '">' +
-    badges + '<div class="tc-cat">' + esc(e.category) + " · " + esc(e.subtopic) + "</div>" +
-    '<div class="tc-title">' + hl(e.title) + "</div>" + cap + "</article>";
+  const pts = (e.points || []).slice(0, 2);
+  return '<article class="tile" data-open="' + esc(e.id) + '">' +
+    '<div class="tile-media textcard tc-' + esc(e.category) + " tv" + (no % 3) + '">' + badges +
+    '<div class="tc-title">' + hl(e.title) + "</div>" +
+    '<p class="tc-core">' + hl(e.core) + "</p>" +
+    (pts.length ? '<ul class="tc-points">' + pts.map(p => "<li>" + hl(p) + "</li>").join("") + "</ul>" : "") +
+    "</div>" + meta + "</article>";
 }
 
 function renderList(){
@@ -19361,23 +19450,19 @@ function renderList(){
         d.sections.map(sec => "<h3>" + esc(sec.h) + '</h3><ul>' + sec.items.map(i => "<li>" + hl(i) + "</li>").join("") + "</ul>").join("") +
         '<span class="go" data-digest="' + esc(cat) + '">打开干货页 →</span></div>';
     });
-  } else if(activeCat !== "全部" && DIGESTS[activeCat]){
-    const d = DIGESTS[activeCat];
-    html += '<div class="digest-card" data-digest="' + esc(activeCat) + '">' +
-      "<h2>" + esc(d.title) + "</h2><p>" + esc(d.lead) + '</p></div>';
-  } else if(activeCat === "全部"){
-    html += homeHead();
-  }
-  if(!keyword){
-    const freshN = ENTRIES.filter(e => (activeCat === "全部" || e.category === activeCat) && e.date >= freshCut()).length;
-    html += '<div class="filter-chips">' +
-      '<button class="chip' + (!freshOnly ? " active" : "") + '" data-fresh="0">全部</button>' +
-      '<button class="chip' + (freshOnly ? " active" : "") + '" data-fresh="1">本周新增 ' + freshN + "</button></div>";
+  } else {
+    const freshN = ENTRIES.filter(e => e.date >= freshCut()).length;
+    const headTitle = freshOnly ? "本周新增" : (activeCat === "全部" ? "全部条目" : activeCat);
+    html += '<div class="list-head"><h1>' + esc(headTitle) + '</h1>' +
+      '<span class="lh-stat">' + list.length + " 条" + (freshOnly ? "" : " · 最近一周新增 " + freshN) + "</span>" +
+      (activeCat !== "全部" && DIGESTS[activeCat]
+        ? '<span class="lh-digest" data-digest="' + esc(activeCat) + '">先看整理：' + esc(DIGESTS[activeCat].title) + " →</span>" : "") +
+      "</div>";
   }
   if(list.length === 0){
     html += '<div class="empty">没有找到相关内容</div>';
   } else {
-    html += '<div class="gallery-grid">' + list.map(tileHtml).join("") + "</div>";
+    html += '<div class="gallery-grid">' + list.map(e => tileHtml(e, activeCat)).join("") + "</div>";
   }
   html += "</div>";
   main.innerHTML = html;
@@ -19386,10 +19471,6 @@ function renderList(){
   }));
   main.querySelectorAll("[data-digest]").forEach(r => r.addEventListener("click", () => {
     location.hash = "#/d/" + encodeURIComponent(r.getAttribute("data-digest"));
-  }));
-  main.querySelectorAll("[data-fresh]").forEach(b => b.addEventListener("click", () => {
-    freshOnly = b.getAttribute("data-fresh") === "1";
-    renderList();
   }));
   main.querySelectorAll("[data-issue]").forEach(r => r.addEventListener("click", () => {
     location.hash = "#/w/" + r.getAttribute("data-issue");
@@ -19617,7 +19698,7 @@ function renderWeeklyIssue(id){
     '<h1 class="page-title">' + esc(weekLabel(id, end)) + "</h1>" +
     '<div class="article-meta"><span>' + fmtDate(id) + " — " + fmtDate(end) + "</span><span>共 " + it.items.length + " 条</span></div>" +
     '<p class="lead">本期只写逐条打开过原始页面核实的内容；没核实的宁可不写。</p>' +
-    '<div class="gallery-grid">' + it.items.map(tileHtml).join("") + "</div>" +
+    '<div class="gallery-grid">' + it.items.map(e => tileHtml(e, "技术周报")).join("") + "</div>" +
     '<a class="back-link" id="backLink">← 返回周报列表</a></div>';
   main.innerHTML = html;
   main.querySelectorAll("[data-open]").forEach(r => r.addEventListener("click", () => {
