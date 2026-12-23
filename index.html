@@ -334,6 +334,317 @@
 <script>
 const ENTRIES = [
  {
+  "category": "技术周报",
+  "core": "官方无缝平铺节点进核心版，现代模型直接生可平铺贴图，不用再手工修接缝。",
+  "date": "2026-12-23",
+  "detail": [
+   {
+    "h": "是什么",
+    "items": [
+     "ComfyUI v0.49.0 新增 Seamless Tiling 与 Seamless Tiling (VAE) 节点，另有 Offset Image，生成边缘可平铺的图像。",
+     "官方发布说明列支持的模型家族：Flux、Ideogram、Krea、MOSS、Qwen Image、Z image、Minimax Image。"
+    ]
+   },
+   {
+    "h": "对管线有什么用",
+    "items": [
+     "地面、墙面、布料等平铺贴图可直接在工作流里生成，省掉手工修接缝一步。",
+     "是核心节点不是第三方插件，升级到 v0.49.0 即可用，不用装自定义节点包。"
+    ]
+   },
+   {
+    "h": "注意",
+    "items": [
+     "官方原文把 seamless 拼作 seemless，搜索节点时两个拼法都试一下。",
+     "平铺质量官方未给量化指标，先拿一张地面贴图试跑验证接缝再进正式管线。"
+    ]
+   }
+  ],
+  "id": "weekly-comfyui-seamless-tiling",
+  "points": [
+   "v0.49.0 核心节点",
+   "支持 Flux、Qwen Image 等七个模型家族",
+   "平铺贴图免手工修接缝"
+  ],
+  "sources": [
+   {
+    "label": "ComfyUI v0.49.0 发布说明",
+    "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0"
+   },
+   {
+    "label": "ComfyUI 官方更新日志",
+    "url": "https://docs.comfy.org/changelog"
+   }
+  ],
+  "subtopic": "AI美术",
+  "tags": [
+   "贴图",
+   "无缝平铺",
+   "ComfyUI"
+  ],
+  "title": "ComfyUI v0.49.0 无缝平铺节点：贴图直接可平铺",
+  "week": "2026-12-14",
+  "weekEnd": "2026-12-20"
+ },
+ {
+  "category": "技术周报",
+  "core": "单次最长 45 秒，480p 草稿先试、1080p 出成片，试错成本压下来。",
+  "date": "2026-12-23",
+  "detail": [
+   {
+    "h": "是什么",
+    "items": [
+     "可灵 4.5 预览版 2026-12-14 发布，文生视频与图生视频单次 3 至 45 秒，带原生音频。",
+     "新增草稿模式：先用低成本 480p 预览试方案，选定后再出 1080p 成片。"
+    ]
+   },
+   {
+    "h": "怎么用",
+    "items": [
+     "发布时面向全球订阅用户，官网与 MCP 可用，企业与开发者走接口。",
+     "ComfyUI 同周已加可灵 4.5 合作节点，含把 480p 草稿转 1080p 的 Draft to Final 节点。"
+    ]
+   },
+   {
+    "h": "注意",
+    "items": [
+     "是预览版不是正式版，官方说完整版仍在打磨，功能与价格可能变。",
+     "各处转述的价格口径不一致，官方公告未给价，条目不写价格。"
+    ]
+   }
+  ],
+  "id": "weekly-kling-45-preview",
+  "points": [
+   "单次 3 至 45 秒带原生音频",
+   "480p 草稿试、1080p 出成片",
+   "ComfyUI 已有合作节点"
+  ],
+  "sources": [
+   {
+    "label": "Comfy 官方周报页",
+    "url": "https://docs.comfy.org/whats-new"
+   },
+   {
+    "label": "可灵发布稿（新闻稿转载）",
+    "url": "https://www.manilatimes.net/2026/12/14/tmt-newswire/media-outreach-newswire/kling-ai-launches-kling-45-preview-bringing-45-second-video-generation-and-cost-effective-draft-mode-to-creators/2489864/amp"
+   }
+  ],
+  "subtopic": "AI美术",
+  "tags": [
+   "生视频",
+   "草稿模式",
+   "ComfyUI"
+  ],
+  "title": "可灵 4.5 预览版：单次 45 秒，先草稿后成片",
+  "week": "2026-12-14",
+  "weekEnd": "2026-12-20"
+ },
+ {
+  "category": "技术周报",
+  "core": "旗舰版原生 4K、单次 30 秒带同步音频，多模态参考加可编辑已有视频。",
+  "date": "2026-12-23",
+  "detail": [
+   {
+    "h": "是什么",
+    "items": [
+     "字节 Seedance 2.6 于 2026-12-16 发布，分旗舰与 Flash 两档。",
+     "Comfy 官方口径：30 秒片段、同步音频、原生 4K 输出，支持多模态参考，也能编辑已有视频。"
+    ]
+   },
+   {
+    "h": "对管线有什么用",
+    "items": [
+     "原生 4K 省掉后期放大一步，宣传片与过场素材可直接出高清母版。",
+     "ComfyUI 同周已上合作节点，现有工作流里可直接调。"
+    ]
+   },
+   {
+    "h": "注意",
+    "items": [
+     "时长与参考数量各处说法不一（30 秒与 45 秒两说），以 Comfy 官方节点的 30 秒为准，不按 45 秒排期。",
+     "价格各渠道口径冲突，未核实不写。"
+    ]
+   }
+  ],
+  "id": "weekly-seedance-26",
+  "points": [
+   "原生 4K、30 秒、同步音频",
+   "多模态参考加视频编辑",
+   "ComfyUI 已有合作节点"
+  ],
+  "sources": [
+   {
+    "label": "Comfy 官方周报页",
+    "url": "https://docs.comfy.org/whats-new"
+   },
+   {
+    "label": "ComfyUI 官方更新日志",
+    "url": "https://docs.comfy.org/changelog"
+   }
+  ],
+  "subtopic": "AI美术",
+  "tags": [
+   "生视频",
+   "4K",
+   "ComfyUI"
+  ],
+  "title": "Seedance 2.6：原生 4K、30 秒带同步音频",
+  "week": "2026-12-14",
+  "weekEnd": "2026-12-20"
+ },
+ {
+  "category": "技术周报",
+  "core": "给生成模型自动加骨骼和蒙皮权重，还能智能减面，离进引擎又近一步。",
+  "date": "2026-12-23",
+  "detail": [
+   {
+    "h": "是什么",
+    "items": [
+     "ComfyUI 本周合作节点新增 Rodin 三维绑定与智能低模：给模型加骨骼与蒙皮权重，可选预置动画。",
+     "智能低模把模型重建成低面数版本，供下游使用。"
+    ]
+   },
+   {
+    "h": "对管线有什么用",
+    "items": [
+     "生成角色不用再手工绑骨骼，绑完可直接套预置动画验证动作。",
+     "减面与绑定在同一工作流完成，生成到进引擎的中间手工环节再少两步。"
+    ]
+   },
+   {
+    "h": "注意",
+    "items": [
+     "是云端合作节点，需账号积分；绑定质量官方未给量化指标，先拿自有角色试跑再定。",
+     "不用下载本地模型，工作流里直接调。"
+    ]
+   }
+  ],
+  "id": "weekly-rodin-rigging-lowpoly",
+  "points": [
+   "自动骨骼加蒙皮权重",
+   "可选预置动画",
+   "智能减面出低模"
+  ],
+  "sources": [
+   {
+    "label": "ComfyUI 官方更新日志",
+    "url": "https://docs.comfy.org/changelog"
+   }
+  ],
+  "subtopic": "AI美术",
+  "tags": [
+   "三维",
+   "绑定",
+   "减面"
+  ],
+  "title": "Rodin 绑定与智能低模：生成角色自动绑骨骼",
+  "week": "2026-12-14",
+  "weekEnd": "2026-12-20"
+ },
+ {
+  "category": "技术周报",
+  "core": "涂抹遮罩只改局部，放大节点直出 2K、4K、8K，改图不用整图重跑。",
+  "date": "2026-12-23",
+  "detail": [
+   {
+    "h": "是什么",
+    "items": [
+     "ComfyUI 的 Nano Banana 3 节点本周更新：编辑节点加遮罩输入，把修改限定在涂抹区域内。",
+     "新增放大节点与模板，可把图像放大到 2K、4K 或 8K。"
+    ]
+   },
+   {
+    "h": "对管线有什么用",
+    "items": [
+     "局部改图不再整图重生成，未涂区域不动，改一处不用赌全图。",
+     "放大到 8K 可给贴图与宣传图留足分辨率余量。"
+    ]
+   },
+   {
+    "h": "注意",
+    "items": [
+     "云端合作节点，需账号积分；放大是生成式补细节，放大后要逐处检查有没有编造纹理。",
+     "不用下载本地模型，工作流里直接调。"
+    ]
+   }
+  ],
+  "id": "weekly-nano-banana-3-mask-upscale",
+  "points": [
+   "遮罩限定局部编辑",
+   "放大直出 2K、4K、8K",
+   "云端合作节点"
+  ],
+  "sources": [
+   {
+    "label": "Comfy 官方周报页",
+    "url": "https://docs.comfy.org/whats-new"
+   },
+   {
+    "label": "ComfyUI 官方更新日志",
+    "url": "https://docs.comfy.org/changelog"
+   }
+  ],
+  "subtopic": "AI美术",
+  "tags": [
+   "改图",
+   "遮罩",
+   "放大"
+  ],
+  "title": "Nano Banana 3 遮罩编辑与 8K 放大进 ComfyUI",
+  "week": "2026-12-14",
+  "weekEnd": "2026-12-20"
+ },
+ {
+  "category": "技术周报",
+  "core": "抱脸把扩散模型搬进浏览器本地跑，八个模型家族，无服务器无密钥。",
+  "date": "2026-12-23",
+  "detail": [
+   {
+    "h": "是什么",
+    "items": [
+     "抱脸 2026-12-15 发布 Diffusers.js 预览版，靠 WebGPU 在浏览器本地跑扩散模型，提示词与结果不出设备。",
+     "首发八个模型家族：生图 Qwen-Image 2.1、FLUX.3 Klein、Ideogram 4.6、DreamLite、Bonsai Image，放大 Kandinsky ImageSR 2.0，视频 Wan 2.1，音乐 ACE-Step 1.5。",
+     "不用转换格式，直接读作者发布的权重文件；接口与 Python 版对应，支持 LoRA 与固定种子。"
+    ]
+   },
+   {
+    "h": "对管线有什么用",
+    "items": [
+     "内部小工具可做成网页版生图，免搭推理服务器、免按次付接口费。",
+     "素材不出本机，敏感原画试跑不用上传云端。"
+    ]
+   },
+   {
+    "h": "注意",
+    "items": [
+     "预览版，官方明说接口可能变，锁定确切版本再用；首次运行要下载数 GB 权重。",
+     "模型许可不一：Bonsai Image 与 Wan 2.1 是 Apache 2.0，Ideogram 4.6 非商用且需申请，商用前逐个看许可。"
+    ]
+   }
+  ],
+  "id": "weekly-diffusers-js",
+  "points": [
+   "浏览器本地跑八个模型家族",
+   "无服务器、无密钥、素材不出设备",
+   "预览版，商用先看模型许可"
+  ],
+  "sources": [
+   {
+    "label": "抱脸官方博客",
+    "url": "https://huggingface.co/blog/diffusersjs"
+   }
+  ],
+  "subtopic": "AI美术",
+  "tags": [
+   "本地部署",
+   "浏览器",
+   "开源"
+  ],
+  "title": "Diffusers.js：扩散模型进浏览器本地跑",
+  "week": "2026-12-14",
+  "weekEnd": "2026-12-20"
+ },
+ {
   "category": "实用技巧",
   "core": "6个前端UI动效库逐站核实：React Bits炫酷文字背景、Aceternity高级感落地页组件、Motion Primitives丝滑微交互、Cult UI精致创意组件、Animate UI给shadcn补动画、Libraries.dev的AI界面特效。共同点是源码进自己项目，喂AI靠复制代码、shadcn命令行、MCP或复制提示词，免费与许可各站不同，商用前看清。",
   "date": "2026-12-23",
@@ -18725,6 +19036,17 @@ const DIGESTS = {
     ]
    },
    {
+    "h": "2026-12-14至12-20要点",
+    "items": [
+     "ComfyUI v0.49.0 无缝平铺节点：现代模型直接生可平铺贴图，免手工修接缝。",
+     "可灵 4.5 预览版：单次 45 秒，480p 草稿试、1080p 出成片。",
+     "Seedance 2.6：原生 4K、30 秒同步音频；时长口径以官方节点 30 秒为准。",
+     "Rodin 绑定与智能低模：生成角色自动绑骨骼蒙皮，还能减面。",
+     "Nano Banana 3 遮罩编辑与放大：只改涂抹区，放大直出 8K。",
+     "Diffusers.js：扩散模型进浏览器本地跑，预览版，商用先看模型许可。"
+    ]
+   },
+   {
     "h": "本期要点",
     "items": [
      "Seedream 5.5：连续编辑 100 轮不走样，原生透明素材直出。",
@@ -18755,7 +19077,13 @@ const DIGESTS = {
    "weekly-ltx-alphagen",
    "weekly-gpt-image-v3-svg",
    "weekly-ultratex",
-   "weekly-electron-45-3"
+   "weekly-electron-45-3",
+   "weekly-comfyui-seamless-tiling",
+   "weekly-kling-45-preview",
+   "weekly-seedance-26",
+   "weekly-rodin-rigging-lowpoly",
+   "weekly-nano-banana-3-mask-upscale",
+   "weekly-diffusers-js"
   ]
  }
 };
