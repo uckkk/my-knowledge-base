@@ -334,6 +334,86 @@
 const ENTRIES = [
  {
   "category": "实用技巧",
+  "core": "6个前端UI动效库逐站核实：React Bits炫酷文字背景、Aceternity高级感落地页组件、Motion Primitives丝滑微交互、Cult UI精致创意组件、Animate UI给shadcn补动画、Libraries.dev的AI界面特效。共同点是源码进自己项目，喂AI靠复制代码、shadcn命令行、MCP或复制提示词，免费与许可各站不同，商用前看清。",
+  "date": "2026-12-23",
+  "detail": [
+   {
+    "h": "React Bits、Aceternity UI：炫酷效果与高级感落地页",
+    "items": [
+     "React Bits（reactbits.dev）：官网称239个免费动画组件，文字动画、背景、交互卡片、微交互四类；每个组件有JavaScript/TypeScript×纯CSS/Tailwind四种版本，复制源码或用命令行安装，官网明说可让AI智能体安装；许可为MIT加Commons Clause（可商用进自己产品，不能转卖或再分发组件本身）；另有付费Pro版（区块与模板，定价页标价终身129美元起、年付99美元起，活动价更低，2026-12-23核查）",
+     "Aceternity UI（ui.aceternity.com）：React加Next.js加Tailwind CSS加Motion，200多个组件区块模板，100多个免费复制粘贴、个人商用均可，但用自家许可不是MIT、不得转卖或拼成竞品库；付费All-Access解锁200多高级区块、15多模板、5个整页与微交互，一年169美元、终身199美元一次付清（活动价，原价249/299美元）；喂AI走MCP：把@aceternity注册表写进components.json、接shadcn的MCP服务，让Claude Code、Codex、Cursor按名字装"
+    ]
+   },
+   {
+    "h": "Motion Primitives、Cult UI：丝滑微交互与精致创意组件",
+    "items": [
+     "Motion Primitives（motion-primitives.com）：本次直连官网返回403（疑反爬），经搜索与仓库核实存在：React加Tailwind CSS加Motion的动画组件，免费核心约33个（文字特效、数字、磁吸、变形弹窗等），MIT许可；安装靠自家命令行npx motion-primitives@latest add组件名、手动复制，或shadcn注册表@motion-primitives；未见自家MCP或技能（第三方2026-11核查），喂AI以复制源码和文档链接为主；另有付费Pro站卖高级区块模板，价格未在官网核实",
+     "Cult UI（cult-ui.com）：shadcn/ui注册表，官网称154个动画组件全部免费、MIT许可可商用无须署名，React 19加Tailwind CSS v4加Motion，设备样机、插图、AI输入框、着色器首屏等偏精致小众；一行shadcn命令安装（npx shadcn@latest add @cult-ui/组件名），源码进自己项目；shadcn的MCP服务可让Cursor、Claude Code搜装；付费的是另一产品AI SDK Agents（全栈智能体区块），组件库本身保持免费"
+    ]
+   },
+   {
+    "h": "Animate UI、Libraries.dev：给现有组件补动画与AI界面特效",
+    "items": [
+     "Animate UI（animate-ui.com）：给Radix UI、Base UI、React Aria三套基础组件做带Motion动画的即插版本，换导入即可、保留原shadcn/ui组件样式与接口；一条命令npx @animate-ui/cli@latest animate all给已装shadcn组件全加动画，也可走@animate-ui注册表逐个装，文档含MCP与智能体技能，另有Vue版；免费，许可MIT加Commons Clause（可商用、不能转卖组件本身）。本站已有第39条单条，本条只补许可与喂法",
+     "Libraries.dev（libraries.dev）：九个AI界面特效库（流光边框、思考光球、液态金属、语音光晕等）加端侧模型，React包从npm装、MIT许可零运行时依赖，部分有效果的SwiftUI与React Native版；喂法最直接：每库一键复制提示词，粘进Claude Code、Cursor或Codex即装好接好，免费版含智能体技能；Pro每月9美元解锁Studio深度调参、预设与Pro技能，端侧模型商用须付费档（Pro限月活1万内），团队档含MCP服务"
+    ]
+   },
+   {
+    "h": "怎么喂给AI编码工具与选型提醒",
+    "items": [
+     "四种喂法按证据分：复制提示词粘贴（Libraries.dev最明确，React Bits首页亦有）；shadcn命令行一行装源码（React Bits、Cult UI、Animate UI、Aceternity、Motion Primitives均有注册表）；MCP按名字搜装（Aceternity、Cult UI、Animate UI走shadcn的MCP，Libraries.dev团队档有自家MCP）；复制源码或文档链接（六站通用）。用户称Codex、Muse、反重力都能用，其中反重力未逐站核实，能跑命令改文件的智能体理论上都可走命令行与复制路线",
+     "选型：要炫酷文字背景选React Bits，要高级感落地页选Aceternity，要克制微交互选Motion Primitives，要精致小众件选Cult UI，已有shadcn项目补动画选Animate UI，要AI产品界面特效选Libraries.dev。许可分三档：纯MIT（Motion Primitives、Cult UI、Libraries.dev的库）、MIT加Commons Clause禁转卖组件（React Bits、Animate UI）、自家许可（Aceternity）；价格与组件数会变，购买商用前回官网复核。与第80条另一组6个UI网站、第65条组件库清单不重合"
+    ]
+   }
+  ],
+  "id": "liu-ge-qianduan-ui-dongxiao-ku",
+  "points": [
+   "六站定位：炫酷、落地页、微交互、精致件、补动画、AI特效",
+   "喂AI四法：复制提示词、shadcn命令、MCP、复制源码",
+   "许可分三档，商用前看清；反重力未逐站核实"
+  ],
+  "sources": [
+   {
+    "label": "React Bits 官网",
+    "url": "https://reactbits.dev"
+   },
+   {
+    "label": "Aceternity UI 官网",
+    "url": "https://ui.aceternity.com"
+   },
+   {
+    "label": "Motion Primitives 官网",
+    "url": "https://motion-primitives.com"
+   },
+   {
+    "label": "Cult UI 官网",
+    "url": "https://cult-ui.com"
+   },
+   {
+    "label": "Animate UI 官网",
+    "url": "https://animate-ui.com"
+   },
+   {
+    "label": "Libraries.dev 官网",
+    "url": "https://libraries.dev"
+   }
+  ],
+  "subtopic": "前端",
+  "tags": [
+   "React Bits",
+   "Aceternity UI",
+   "Motion Primitives",
+   "Cult UI",
+   "Animate UI",
+   "Libraries.dev",
+   "shadcn",
+   "MCP",
+   "前端动效"
+  ],
+  "title": "6个前端UI神器喂给AI编码工具：React Bits、Aceternity、Motion Primitives、Cult、Animate、Libraries.dev"
+ },
+ {
+  "category": "实用技巧",
   "core": "六组锁脸换风格提示词：先锁五官脸型面部比例为同一人，发型服装妆造场景光影全随风格变，再逐组写成电影剧照——赛博朋克科幻、日系治愈、风光纪录片、文艺片、复古港片、刑侦片，结尾各锚一部名片截图。卡面原文画面给全，逐字录入。",
   "date": "2026-12-23",
   "detail": [
