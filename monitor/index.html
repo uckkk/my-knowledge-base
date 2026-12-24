@@ -5,32 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>监控入口 · istone</title>
 <style>
+  :root{color-scheme:dark}
+  /* 细滚动条（2026-12-24 全站统一）：6px、轨道透明、滑块深灰低调 */
+  @supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#2e2e33 transparent}}
+  ::-webkit-scrollbar{width:6px;height:6px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:#2e2e33;border-radius:3px}
+  ::-webkit-scrollbar-thumb:hover{background:#45454d}
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:#1b1d2e;color:#e8e8ea;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
-  a{color:#4aa3ff;text-decoration:none}
-  header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #33354a;flex-wrap:wrap}
+  body{background:#0b0b0d;color:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+  a{color:#e6c67a;text-decoration:none}
+  header{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #26262a;flex-wrap:wrap}
   header h1{font-size:17px;font-weight:600}
-  header .sub{font-size:13px;color:#9a9aad}
+  header .sub{font-size:13px;color:#9a9aa3}
   header .sp{flex:1}
-  .btn{background:#2a2a2a;border:1px solid #44465c;color:#e8e8ea;border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
-  .btn:hover{border-color:#4aa3ff;color:#4aa3ff}
-  .btn.primary{background:#4aa3ff;border-color:#4aa3ff;color:#fff}
-  .btn.primary:hover{opacity:.9;color:#fff}
+  .btn{background:#17171a;border:1px solid #26262a;color:#f4f4f5;border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer}
+  .btn:hover{border-color:#e6c67a;color:#e6c67a}
+  .btn.primary{background:#e6c67a;border-color:#e6c67a;color:#141310;font-weight:600}
+  .btn.primary:hover{opacity:.9;color:#141310}
   .btn.danger{color:#ff5d6c}
   main{padding:24px 16px;max-width:640px;margin:0 auto}
-  .card{background:#2a2a2a;border-radius:14px;padding:20px}
+  .card{background:#141416;border:1px solid #26262a;border-radius:14px;padding:20px}
   .card h2{font-size:16px;margin-bottom:8px}
-  .card p{font-size:14px;color:#b9b9c4;line-height:1.7}
+  .card p{font-size:14px;color:#d4d4d8;line-height:1.7}
   .card p+p{margin-top:8px}
-  input[type=url]{width:100%;background:#1b1d2e;border:1px solid #44465c;border-radius:8px;color:#e8e8ea;padding:11px 12px;font-size:15px;margin:14px 0 12px;outline:none}
-  input[type=url]:focus{border-color:#4aa3ff}
+  input[type=url]{width:100%;background:#0b0b0d;border:1px solid #26262a;border-radius:8px;color:#f4f4f5;padding:11px 12px;font-size:15px;margin:14px 0 12px;outline:none}
+  input[type=url]:focus{border-color:#e6c67a}
   .err{color:#ff5d6c;font-size:13px;min-height:18px;margin-top:8px}
-  .note{font-size:13px;color:#9a9aad;line-height:1.7;margin-top:16px}
-  .note b{color:#e8e8ea;font-weight:600}
-  iframe{width:100%;height:calc(100vh - 57px);border:0;display:block;background:#1b1d2e}
+  .note{font-size:13px;color:#9a9aa3;line-height:1.7;margin-top:16px}
+  .note b{color:#f4f4f5;font-weight:600}
+  iframe{width:100%;height:calc(100vh - 57px);border:0;display:block;background:#0b0b0d}
   .center{text-align:center;padding:48px 16px}
   .center .big{font-size:18px;margin-bottom:10px}
-  .center p{font-size:14px;color:#b9b9c4;line-height:1.7;max-width:520px;margin:0 auto 20px}
+  .center p{font-size:14px;color:#d4d4d8;line-height:1.7;max-width:520px;margin:0 auto 20px}
 </style>
 </head>
 <body>
