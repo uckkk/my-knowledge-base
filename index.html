@@ -315,6 +315,63 @@
 <script>
 const ENTRIES = [
  {
+  "category": "开源项目",
+  "core": "Follow Builders 是开源智能体技能：中央信源每日汇集26位AI建造者动态、6档播客与2个官方博客，智能体提炼成带原文链接的中文精华日报，免密钥、可定时推送。",
+  "date": "2026-12-24",
+  "detail": [
+   {
+    "h": "是什么、盯什么",
+    "items": [
+     "视频称这是「把硅谷顶级AI大佬的朋友圈直接搬到手机里」：同时盯26个顶级AI信源，看他们最近在研究什么、看好哪些技术、有哪些值得关注的新产品",
+     "仓库核实信源三类：X上26位AI建造者（含Sam Altman、Andrej Karpathy等研究者、创始人、产品经理与工程师）、6档AI播客（Latent Space、No Priors等）、2个官方博客（Anthropic Engineering、Claude Blog）",
+     "注意视频口播把马斯克、黄仁勋也列进26人，仓库现行26人名单里并无此二人，以仓库名单为准；信源由项目中央维护、自动更新，用户不能自行增删"
+    ]
+   },
+   {
+    "h": "怎么产出日报",
+    "items": [
+     "中央信源每日更新：博客抓取、播客转写、X帖子经官方接口汇成一份数据，智能体一次请求拉取，不需要用户任何密钥",
+     "海外两三个小时的英文播客、各AI团队技术博客，技能扒下来提炼核心观点、附原文链接，整理成中文日报（也可英文或中英对照）",
+     "摘要风格用纯文本提示词文件控制，可对话调整（如更简洁、重可执行洞察），也可直接改 prompts/ 下播客、帖子、博客、翻译等文件，下期生效"
+    ]
+   },
+   {
+    "h": "怎么装、怎么用",
+    "items": [
+     "仓库 zarazhangrui/follow-builders，MIT许可；克隆到智能体技能目录后在 scripts 下 npm install，说「set up follow builders」或调 /follow-builders 对话式完成设置",
+     "设置只问三件事：每日还是每周几点、什么语言、怎么送达（Telegram、邮件或对话内）；之后改设置也是直接说一句话",
+     "视频给的省事法：把这句发给智能体搭子——「帮我从GitHub上下载安装好follow-builders这个skill，并在每天9点（设置一个定时任务）帮我汇总过去24小时大佬的发言给我。」点赞1、转发27、收藏10、评论0"
+    ]
+   }
+  ],
+  "id": "follow-builders-ai-ribao",
+  "points": [
+   "26位建造者加6档播客加2个官方博客",
+   "英文长播客提炼成带原文链接的中文日报",
+   "免密钥，克隆安装后对话设置定时推送"
+  ],
+  "sources": [
+   {
+    "label": "EQ0.98「国外AI播客观点整理成中文精华的Skill」",
+    "url": "https://weixin.qq.com/sph/AcyQGtZa1c"
+   },
+   {
+    "label": "开源仓库 zarazhangrui/follow-builders",
+    "url": "https://github.com/zarazhangrui/follow-builders"
+   }
+  ],
+  "subtopic": "智能体运营",
+  "tags": [
+   "Follow Builders",
+   "AI日报",
+   "播客精华",
+   "智能体技能",
+   "开源项目"
+  ],
+  "title": "Follow Builders：26位AI建造者加播客博客，每日中文精华日报技能",
+  "video": "videos/follow-builders-ai-ribao.mp4"
+ },
+ {
   "category": "财富与成长",
   "core": "张梅双讲理解六层次（上集）：问题在低层解决不了就升一层看——环境层怪外界、行为层拼努力、能力层找方法、信念层先问值不值得；作者认为升层后问题可能自行消失。",
   "date": "2026-12-24",
