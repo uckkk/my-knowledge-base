@@ -49,7 +49,7 @@
   function initTheme() {
     const saved = localStorage.getItem("stone-preview-theme");
     const preferDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    setTheme(saved || (preferDark ? "dark" : "light"));
+    setTheme(saved || "dark"); /* 默认深色与知识库主页统一，切换与已存选择保留 */
     setAccent(localStorage.getItem("stone-preview-accent") || "ember");
     const reduceSaved = localStorage.getItem("stone-preview-reduce");
     const preferReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
