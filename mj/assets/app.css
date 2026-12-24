@@ -5,6 +5,12 @@
   --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,Consolas,"Noto Sans Mono CJK SC",monospace;
 }
 *{box-sizing:border-box}
+/* 细滚动条（2026-12-24 全站统一）：6px、轨道透明、滑块深灰低调 */
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#2e2e33 transparent}}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#2e2e33;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#45454d}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
