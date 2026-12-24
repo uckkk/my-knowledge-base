@@ -291,6 +291,17 @@
     .tc-points{display:none}
     .tile h3{font-size:13px}
   }
+  /* 入口内嵌显示（2026-12-24）：子页在右侧内容区打开，不跳转；点开才建 iframe 加载 */
+  .embed-view{display:flex;flex-direction:column}
+  .embed-bar{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+  .embed-back{font:inherit;font-size:13.5px;font-weight:600;color:#141310;background:var(--accent);
+    border:0;border-radius:999px;padding:6px 16px;cursor:pointer;white-space:nowrap}
+  .embed-back:hover{background:var(--accent-2)}
+  .embed-title{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .embed-open{margin-left:auto;font-size:13px;color:var(--ink-3);white-space:nowrap}
+  .embed-open:hover{color:var(--accent)}
+  .embed-frame{flex:1;width:100%;min-height:0;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  @media(max-width:760px){.embed-title{font-size:15px}.embed-bar{gap:10px}}
 </style>
 </head>
 <body>
@@ -303,9 +314,9 @@
       <button id="clearBtn" type="button" aria-label="清除">×</button>
     </div>
     <div class="nav-label">入口</div>
-    <a class="nav-all" href="mj/" style="text-decoration:none;box-sizing:border-box">MJ 风格化 P 值库<span aria-hidden="true">↗</span></a>
-    <a class="nav-all" href="te-xiao/" style="text-decoration:none;box-sizing:border-box">特效视频墙<span aria-hidden="true">↗</span></a>
-    <a class="nav-all" href="shengtu/" style="text-decoration:none;box-sizing:border-box">生图提示词墙<span aria-hidden="true">↗</span></a>
+    <button class="nav-all" type="button" data-embed="mj">MJ 风格化 P 值库<span aria-hidden="true">›</span></button>
+    <button class="nav-all" type="button" data-embed="te-xiao">特效视频墙<span aria-hidden="true">›</span></button>
+    <button class="nav-all" type="button" data-embed="shengtu">生图提示词墙<span aria-hidden="true">›</span></button>
     <nav class="nav-tree" id="navTree"></nav>
   </aside>
   <main id="main"></main>
@@ -19847,9 +19858,14 @@ function currentRoute(){
   if(h.startsWith("w/")) return { type:"issue", id:h.slice(2) };
   if(h === "w") return { type:"weekly" };
   if(h === "a") return { type:"actions" };
+  if(h.startsWith("p/")) return { type:"embed", key:h.slice(2) };
   return { type:"list" };
 }
 
+function goEmbed(key){
+  const target = "#/p/" + key;
+  if(location.hash === target) render(); else location.hash = target;
+}
 function renderNav(){
   const route = currentRoute();
   const onList = route.type === "list";
@@ -19857,9 +19873,9 @@ function renderNav(){
   const issues = weeklyIssues();
   const freshN = ENTRIES.filter(e => e.date >= freshCut()).length;
   let html = '<button class="nav-all' + (route.type==="actions" ? " active" : "") + '" data-actions="1">我的行动页</button>' +
-    '<a class="nav-all" href="/monitor/" style="text-decoration:none">监控入口</a>' +
-    '<a class="nav-all" href="/design/" style="text-decoration:none">设计效果页</a>' +
-    '<a class="nav-all" href="/samples/" style="text-decoration:none">爆款样本库</a>' +
+    '<button class="nav-all' + (route.type==="embed" && route.key==="monitor" ? " active" : "") + '" type="button" data-embed="monitor">监控入口<span aria-hidden="true">›</span></button>' +
+    '<button class="nav-all' + (route.type==="embed" && route.key==="design" ? " active" : "") + '" type="button" data-embed="design">设计效果页<span aria-hidden="true">›</span></button>' +
+    '<button class="nav-all' + (route.type==="embed" && route.key==="samples" ? " active" : "") + '" type="button" data-embed="samples">爆款样本库<span aria-hidden="true">›</span></button>' +
     '<div class="nav-label">分类</div>' +
     '<button class="nav-all' + (onList && activeCat === "全部" && !freshOnly ? " active" : "") + '" data-all="1">全部条目<span class="nav-count">' + ENTRIES.length + "</span></button>";
   cats.forEach(c => {
@@ -19871,6 +19887,9 @@ function renderNav(){
     (issues.length ? '<button class="nav-all' + (route.type==="weekly" || route.type==="issue" ? " active" : "") + '" data-weekly="1">周报列表<span class="nav-count">' + issues.length + ' 期</span></button>' : "") +
     '<button class="nav-all' + (onList && freshOnly ? " active" : "") + '" data-fresh="1">本周新增<span class="nav-count">' + freshN + "</span></button>";
   navTree.innerHTML = html;
+  document.querySelectorAll("aside > [data-embed]").forEach(b =>
+    b.classList.toggle("active", route.type === "embed" && route.key === b.getAttribute("data-embed")));
+  navTree.querySelectorAll("[data-embed]").forEach(b => b.addEventListener("click", () => goEmbed(b.getAttribute("data-embed"))));
   navTree.querySelector("[data-actions]").addEventListener("click", () => { location.hash = "#/a"; render(); });
   navTree.querySelector("[data-all]").addEventListener("click", () => {
     activeCat = "全部"; freshOnly = false; keyword = ""; searchInput.value = ""; clearBtn.classList.remove("show");
@@ -20108,9 +20127,39 @@ function renderDigest(cat){
   window.scrollTo(0, 0);
 }
 
+/* 左栏入口子页：右侧内嵌显示，点开才加载 iframe，未点零加载 */
+const EMBED_PAGES = {
+  "mj":      { title:"MJ 风格化 P 值库", path:"mj/" },
+  "te-xiao": { title:"特效视频墙",       path:"te-xiao/" },
+  "shengtu": { title:"生图提示词墙",     path:"shengtu/" },
+  "monitor": { title:"监控入口",         path:"monitor/" },
+  "design":  { title:"设计效果页",       path:"design/" },
+  "samples": { title:"爆款样本库",       path:"samples/" }
+};
+function fitEmbed(){
+  const view = main.querySelector(".embed-view"); if(!view) return;
+  const top = view.getBoundingClientRect().top + window.scrollY;
+  view.style.height = Math.max(420, window.innerHeight - top - 18) + "px";
+}
+function renderEmbed(key){
+  const page = EMBED_PAGES[key];
+  if(!page){ renderList(); return; }
+  main.innerHTML =
+    '<div class="embed-view"><div class="embed-bar">' +
+    '<button class="embed-back" type="button" id="embedBack">← 返回条目</button>' +
+    '<span class="embed-title">' + esc(page.title) + "</span>" +
+    '<a class="embed-open" href="' + esc(page.path) + '" target="_blank" rel="noopener noreferrer">新窗口打开 ↗</a></div>' +
+    '<iframe class="embed-frame" src="' + esc(page.path) + '" title="' + esc(page.title) + '"></iframe></div>';
+  document.getElementById("embedBack").addEventListener("click", () => { location.hash = "#/"; render(); });
+  renderNav(null);
+  window.scrollTo(0, 0);
+  fitEmbed();
+}
+
 function renderActions(){
   activeLayerSec = null;
-  let html = '<div class="fade"><h1 class="page-title">我的行动页</h1>' +
+  let html = '<div class="fade"><div class="embed-bar"><button class="embed-back" type="button" id="actionsBack">← 返回条目</button></div>' +
+    '<h1 class="page-title">我的行动页</h1>' +
     '<p class="lead">只留对你加分的事。先看图：上面是结果，下面是底座；点任意一层，下面只留那一层的事。</p>' +
     layerDiagram({ layers: ACTION_LAYERS });
   ACTION_GROUPS.forEach(g => {
@@ -20135,6 +20184,7 @@ function renderActions(){
   });
   html += "</div>";
   main.innerHTML = html;
+  document.getElementById("actionsBack").addEventListener("click", () => { location.hash = "#/"; render(); });
   renderNav(null);
   window.scrollTo(0, 0);
 }
@@ -20202,6 +20252,7 @@ function render(){
   else if(r.type === "weekly") renderWeeklyList();
   else if(r.type === "issue") renderWeeklyIssue(r.id);
   else if(r.type === "actions") renderActions();
+  else if(r.type === "embed") renderEmbed(r.key);
   else renderList();
 }
 
@@ -20269,10 +20320,14 @@ searchInput.addEventListener("input", () => {
   if(currentRoute().type !== "list"){ history.replaceState(null, "", "#/"); }
   renderList();
 });
-searchInput.addEventListener("keydown", e => { if(e.key === "Escape"){ searchInput.value = ""; keyword = ""; clearBtn.classList.remove("show"); renderList(); } });
+searchInput.addEventListener("keydown", e => { if(e.key === "Escape"){ searchInput.value = ""; keyword = ""; clearBtn.classList.remove("show"); if(currentRoute().type !== "list") history.replaceState(null, "", "#/"); renderList(); } });
 clearBtn.addEventListener("click", () => {
-  searchInput.value = ""; keyword = ""; clearBtn.classList.remove("show"); renderList(); searchInput.focus();
+  searchInput.value = ""; keyword = ""; clearBtn.classList.remove("show");
+  if(currentRoute().type !== "list") history.replaceState(null, "", "#/");
+  renderList(); searchInput.focus();
 });
+document.querySelectorAll("aside > [data-embed]").forEach(b => b.addEventListener("click", () => goEmbed(b.getAttribute("data-embed"))));
+window.addEventListener("resize", fitEmbed);
 document.addEventListener("keydown", e => {
   if(e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
   const t = e.target;
