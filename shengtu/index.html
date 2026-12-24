@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>生图提示词墙 · 个人知识库</title>
 <style>
-:root{--bg:#f7f7f5;--card:#fff;--text:#1c1c1e;--muted:#6b6b70;--accent:#b03a2e;--border:#e4e2dc}
+:root{color-scheme:dark;--bg:#0b0b0d;--card:#141416;--text:#f4f4f5;--muted:#9a9aa3;--accent:#e6c67a;--border:#26262a}
+/* 细滚动条（2026-12-24 全站统一）：6px、轨道透明、滑块深灰低调 */
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#2e2e33 transparent}}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#2e2e33;border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#45454d}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:20px 16px 48px}
 header{max-width:1200px;margin:0 auto 14px}
@@ -14,22 +20,22 @@ h1{font-size:24px;font-weight:700}
 .sub a{color:var(--accent);text-decoration:none}
 .filters{max-width:1200px;margin:0 auto 16px;display:flex;gap:8px;flex-wrap:wrap}
 .filters button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);cursor:pointer;color:var(--text)}
-.filters button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.filters button.on{background:var(--accent);color:#141310;border-color:var(--accent);font-weight:600}
 .grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:box-shadow .15s}
-.card:hover{box-shadow:0 6px 20px rgba(0,0,0,.10)}
+.card:hover{box-shadow:0 6px 20px rgba(0,0,0,.5);border-color:#3a3a40}
 .card.hide{display:none}
-.thumb{position:relative;aspect-ratio:3/4;background:#e9e7e1}
+.thumb{position:relative;aspect-ratio:3/4;background:#17171a}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .badge{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px;z-index:2}
-.cat{position:absolute;right:8px;top:8px;background:rgba(176,58,46,.88);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px;z-index:2}
+.cat{position:absolute;right:8px;top:8px;background:rgba(230,198,122,.92);color:#141310;font-weight:600;font-size:12px;padding:2px 8px;border-radius:999px;z-index:2}
 .meta{padding:12px 14px 14px}
 .meta h2{font-size:15px;line-height:1.45;font-weight:600}
 .meta p{color:var(--muted);font-size:13px;line-height:1.55;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:10;overflow-y:auto;padding:24px 12px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;z-index:10;overflow-y:auto;padding:24px 12px}
 .overlay.open{display:block}
-.sheet{background:var(--card);max-width:760px;margin:0 auto;border-radius:14px;padding:20px 20px 28px}
-.sheet img.big{width:100%;max-height:70vh;object-fit:contain;border-radius:10px;background:#e9e7e1}
+.sheet{background:var(--card);border:1px solid var(--border);max-width:760px;margin:0 auto;border-radius:14px;padding:20px 20px 28px}
+.sheet img.big{width:100%;max-height:70vh;object-fit:contain;border-radius:10px;background:#17171a}
 .sheet h2{font-size:19px;line-height:1.45;margin:16px 0 8px}
 .sheet .core{color:var(--muted);font-size:14px;line-height:1.6}
 .sheet h3{font-size:15px;margin:20px 0 8px;color:var(--accent)}
@@ -37,8 +43,8 @@ h1{font-size:24px;font-weight:700}
 .sheet .src{font-size:13px;color:var(--muted);margin-top:18px;line-height:1.8}
 .sheet .src a{color:var(--accent);word-break:break-all}
 .row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-button{font:inherit;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--card);cursor:pointer}
-button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button{font:inherit;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer}
+button.primary{background:var(--accent);color:#141310;border-color:var(--accent);font-weight:600}
 a.btn{display:inline-block;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);text-decoration:none}
 .close{float:right}
 @media(max-width:640px){.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.meta h2{font-size:14px}}
