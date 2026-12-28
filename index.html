@@ -332,6 +332,419 @@
 <script>
 const ENTRIES = [
  {
+  "category": "技术周报",
+  "date": "2026-12-28",
+  "subtopic": "AI美术",
+  "week": "2026-12-21",
+  "weekEnd": "2026-12-27",
+  "id": "weekly-gpt-ada-voyager",
+  "title": "GPT-Ada：概念图到可编辑 3D 资产，两周做出两个游戏",
+  "core": "OpenAI 12 月 21 日发布 Voyager 首个模型 GPT-Ada，在引擎里生成可编辑几何、纹理、材质、动画与物理，仅邀请制。",
+  "points": [
+   "Unreal、Unity、Blender 三路示例",
+   "交付是工程文件不是像素",
+   "无公开价与日期，不能排进交付计划"
+  ],
+  "tags": [
+   "三维",
+   "游戏管线",
+   "邀请制"
+  ],
+  "detail": [
+   {
+    "h": "是什么",
+    "items": [
+     "CRITTERZ 用影片片段加 2D 概念图重建主角，含几何、纹理、材质、动画，还能演影片里没有的动作；小团队约两周完成原型。",
+     "Bite Size Town（Unreal Engine 5.9）木鸭资产碎片木纹连续、带 Chaos Physics 嵌套集合，官方称约 4 小时完成、推广到约 600 个可破坏物件。"
+    ]
+   },
+   {
+    "h": "对管线有什么用",
+    "items": [
+     "意义不在生视频，在交付形态是可编辑工程文件，美术可接手改。",
+     "2D 参考转 3D 角色的 Persistent 运行约 12 小时一步，适合原型与高价值资产，不适合批量。"
+    ]
+   },
+   {
+    "h": "注意",
+    "items": [
+     "仅邀请制、无公开价格与开放日期，选型只能登记意向。",
+     "时长与效果为官方示例口径，无独立复现。"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "label": "OpenAI 官方发布页",
+    "url": "https://openai.com/index/next-generation-game-development/"
+   }
+  ]
+ },
+ {
+  "category": "技术周报",
+  "date": "2026-12-28",
+  "subtopic": "AI美术",
+  "week": "2026-12-21",
+  "weekEnd": "2026-12-27",
+  "id": "weekly-comfyui-v0500",
+  "title": "ComfyUI v0.50.0：ForecastCache 跳步预测、一步 4 倍超分进核心",
+  "core": "12 月 23 日版以提速与本地管线为主：实验性 ForecastCache、Kandinsky ImageSR 2.0 原生支持、去 transformers 依赖。",
+  "points": [
+   "ForecastCache 从已算步预测被跳步",
+   "Kandinsky ImageSR 2.0 一步 4 倍、MIT 许可",
+   "本地脚本迁到 /api 路径"
+  ],
+  "tags": [
+   "ComfyUI",
+   "提速",
+   "超分"
+  ],
+  "detail": [
+   {
+    "h": "是什么",
+    "items": [
+     "ForecastCache 在 EasyCache 跳步决策上改为预测被跳步输出，音视频流分开拟合、对 MiniMax-H3 音频更友好，max_skip 默认 2。",
+     "Kandinsky ImageSR 2.0 一步 Euler、无提示词、1/2/4 倍、creativity 0 至 8、颜色匹配回源图，模板需 ComfyUI 不低于 v0.50.0。"
+    ]
+   },
+   {
+    "h": "对管线有什么用",
+    "items": [
+     "贴图与概念图放大一步 4 倍进核心，MIT 许可，资产放大环节直接可用。",
+     "伙伴节点新增 LTX AlphaGen masks 等接入。"
+    ]
+   },
+   {
+    "h": "注意",
+    "items": [
+     "ForecastCache 是实验节点，视频跳太多会糊，先小步试。",
+     "升级前在副本验自定义节点，transformers 移除可能影响旧节点；无 /api 前缀路由开始警告。"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "label": "ComfyUI v0.50.0 发布说明",
+    "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0"
+   },
+   {
+    "label": "Kandinsky ImageSR 2.0 官方教程",
+    "url": "https://docs.comfy.org/tutorials/utility/kandinsky-imagesr-2-0"
+   }
+  ]
+ },
+ {
+  "category": "技术周报",
+  "date": "2026-12-28",
+  "subtopic": "AI美术",
+  "week": "2026-12-21",
+  "weekEnd": "2026-12-27",
+  "id": "weekly-gameasset-tex-4b",
+  "title": "GameAsset-Tex-4B：一张参考图给 3D 裸模烘 2K 纹理，权重可商用",
+  "core": "12 月 23 日开源 3D 纹理 LoRA，网格加透明参考图生成多视角并烘成 2048 纹理，12GB 显卡可跑。",
+  "points": [
+   "权重 Apache-2.0、代码 MIT",
+   "fp8 峰值显存 8.29GB",
+   "只上色，PBR 通道仍自做"
+  ],
+  "tags": [
+   "三维",
+   "纹理",
+   "开源"
+  ],
+  "detail": [
+   {
+    "h": "是什么",
+    "items": [
+     "输入网格（glb、obj、fbx）加透明 PNG 参考，生成 10 个 1536px 视角，烘成 2048×2048 纹理，本地 ComfyUI 跑。",
+     "底座 FLUX.2-klein-base-4B 与 43,869 个 CC0 物体训练，未用非商用 9B 权重。"
+    ]
+   },
+   {
+    "h": "对管线有什么用",
+    "items": [
+     "白模上色这一步可本地闭环，先用免费演示拿自有白模验接缝与背面一致性。",
+     "官方自测 45k 三角面角色 A100 约 50.6 秒、A6000 约 102.3 秒，均为作者自测、无独立复现。"
+    ]
+   },
+   {
+    "h": "注意",
+    "items": [
+     "输出只有颜色纹理，金属度、粗糙度等 PBR 通道仍要自己做。",
+     "需另装 UltraTex 节点（GPL-3.0），工具使用与嵌入再分发要分清；输入网格与参考图本身须有商用权。"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "label": "GameAsset-Tex-4B 模型页",
+    "url": "https://huggingface.co/GameAsset-dev/GameAsset-Tex-4B"
+   }
+  ]
+ },
+ {
+  "category": "技术周报",
+  "date": "2026-12-28",
+  "subtopic": "AI美术",
+  "week": "2026-12-21",
+  "weekEnd": "2026-12-27",
+  "id": "weekly-everworld-omni",
+  "title": "EverWorld-Omni-1.0：一个 33B 权重同时吃首尾帧与多模态参考",
+  "core": "MiniMax-H3 微调，12 月 23 日 Base、24 日 6 步 Turbo、25 日 Compose2VA、27 日中间帧锚定。",
+  "points": [
+   "一套权重四模式加 Compose2VA",
+   "Turbo 官方自测快 7.24 倍",
+   "权重许可排除多地区，商用先看"
+  ],
+  "tags": [
+   "生视频",
+   "首尾帧",
+   "H3"
+  ],
+  "detail": [
+   {
+    "h": "是什么",
+    "items": [
+     "原 H3 需两套 33B 权重且不能同请求混用；Omni 一套权重含首尾帧与图、视频、音频参考同请求，无额外 LoRA。",
+     "12 月 27 日再加中间帧锚定：首尾帧加 1 至 2 个任意中间帧锚点，官方称锚点 0 帧误差。"
+    ]
+   },
+   {
+    "h": "对管线有什么用",
+    "items": [
+     "动作视频可在同一镜锁定首尾姿态、中间姿态与角色参考，减少后抠返修。",
+     "已有 H3 环境只需加一个 Omni 文件；Turbo 官方自测 10 秒片约 112 秒，为自有基准。"
+    ]
+   },
+   {
+    "h": "注意",
+    "items": [
+     "权重受 MiniMax H3 社区许可约束，适用地域排除欧盟、英国、韩国、美国（含输出），年收入超 2000 万美元需书面授权、商用须标注。",
+     "不输出 alpha 通道，透明仍要后抠。"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "label": "EverWorld-Omni 仓库",
+    "url": "https://github.com/everworld-games/EverWorld-Omni"
+   }
+  ]
+ },
+ {
+  "category": "技术周报",
+  "date": "2026-12-28",
+  "subtopic": "AI美术",
+  "week": "2026-12-21",
+  "weekEnd": "2026-12-27",
+  "id": "weekly-pixrenderer",
+  "title": "PixRenderer：引擎灰盒直出成片画面，12 帧一块流式渲染",
+  "core": "12 月 25 日开源 5B 模型，吃灰盒、深度、骨骼等结构视频，提示词加首帧定风格，Apache-2.0。",
+  "points": [
+   "结构视频锁机位与时序",
+   "首帧锁风格，适合批量试方向",
+   "本地需 24GB 显存"
+  ],
+  "tags": [
+   "灰盒",
+   "渲染预览",
+   "开源"
+  ],
+  "detail": [
+   {
+    "h": "是什么",
+    "items": [
+     "基于 Wan2.2-TI2V-5B，输入灰盒、语义图、深度、线稿、点云、骨骼、人体网格等结构视频，无 VAE 推理、每 12 帧四步出图。",
+     "官方称去 3D VAE 后流式快 2.1 倍、显存省 46%，角色体型保持与颜色泄漏改善均为作者数据。"
+    ]
+   },
+   {
+    "h": "对管线有什么用",
+    "items": [
+     "关卡与动作白模的 look-dev 预览：机位时序由结构锁死，风格由首帧锁死，批量试风格方向。",
+     "有 ComfyUI 三节点与浏览器演示，4K 为二遍放大。"
+    ]
+   },
+   {
+    "h": "注意",
+    "items": [
+     "25.65 FPS 是双卡 8-bit 引擎数字且该引擎不在本次发布内；当前是快速预览与离线渲染，不是实时视口。",
+     "首跑下载约 10GB 权重加 11GB 文本编码器。"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "label": "PixRenderer 仓库",
+    "url": "https://github.com/Enderfga/PixRenderer"
+   }
+  ]
+ },
+ {
+  "category": "技术周报",
+  "date": "2026-12-28",
+  "subtopic": "AI美术",
+  "week": "2026-12-21",
+  "weekEnd": "2026-12-27",
+  "id": "weekly-flux-video-upscale-v2",
+  "title": "FLUX 视频超分 V2：60 秒、480p 一遍到 4K，价格不变",
+  "core": "Black Forest Labs 12 月 22 日上线 V2，老接口自动切 V2 同价：最长 60 秒、保留源帧率至 30fps。",
+  "points": [
+   "Precise 保结构、最高 3 倍",
+   "Creative 最高 5 倍但可能改脸改字",
+   "60fps 源会被抽到 30fps"
+  ],
+  "tags": [
+   "超分",
+   "生视频",
+   "交付"
+  ],
+  "detail": [
+   {
+    "h": "是什么",
+    "items": [
+     "Precise 模式保结构，适合脸、产品、品牌资产，20 秒 4K 最高快 2 倍。",
+     "Creative 模式补细节可 480p 一遍到 4K，但可能改脸、图案与文字。"
+    ]
+   },
+   {
+    "h": "怎么用",
+    "items": [
+     "动作视频成片后放大交付，先剪后放大省钱；价格按输出计费不变。",
+     "游戏资产与 UI 文字用 Precise，Creative 先小段验。"
+    ]
+   },
+   {
+    "h": "注意",
+    "items": [
+     "超分不处理 alpha 通道，抠像应在超分后或单独验边缘。",
+     "盲测偏好为厂商自报、无方法公开。"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "label": "Black Forest Labs 更新日志",
+    "url": "https://docs.bfl.ai/release-notes"
+   }
+  ]
+ },
+ {
+  "category": "技术周报",
+  "date": "2026-12-28",
+  "subtopic": "AI美术",
+  "week": "2026-12-21",
+  "weekEnd": "2026-12-27",
+  "id": "weekly-builders-20261221",
+  "title": "AI大佬观点精华：差距在流程与上下文，不在模型本身",
+  "core": "Follow Builders 中央信源本周实际覆盖 12 月 26 至 27 日，挑 4 条与 AI 生产、智能体运营直接相关的观点。",
+  "points": [
+   "同等资源产出可差 10 至 20 倍",
+   "隐性审美决策要显性留痕",
+   "生成容易，签收交付难"
+  ],
+  "tags": [
+   "大佬观点",
+   "智能体运营",
+   "AI生产"
+  ],
+  "detail": [
+   {
+    "h": "流程与上下文",
+    "items": [
+     "Aaron Levie（Box CEO，12 月 26 日 X）：同等预算人才产出可差 10 至 20 倍，差距来自模型与框架、测试审查、并行能力、上下文质量；能从零设计流程是巨大优势。",
+     "Peter Yang（12 月 27 日 X）：迭代先在设计画布做完再让智能体构建，「构建那部分现在已经很容易了」，设计前置。"
+    ]
+   },
+   {
+    "h": "防烂活与签收",
+    "items": [
+     "Thariq（12 月 27 日 X）：防烂活提示词——实现中持续记录提示词没写明、自行做的品味与设计决策，结尾连同考虑过的其他选项一并输出。",
+     "Guillermo Rauch（Vercel CEO，12 月 27 日 X）：用 AI 做出奇迹容易，难的是上线、维护、抠细节把软件签收；超额收益在把一个奇迹一路做到底。"
+    ]
+   },
+   {
+    "h": "信源说明",
+    "items": [
+     "中央信源 X feed 只回望 24 小时，本周实际只覆盖 12 月 26 至 27 日，12 月 21 至 25 日无数据可补；博客 feed 本周为空。",
+     "以上均为 feed 真实内容提炼，原文见来源链接。"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "label": "Aaron Levie 原帖",
+    "url": "https://x.com/levie/status/2136848546066206939"
+   },
+   {
+    "label": "Thariq 原帖",
+    "url": "https://x.com/trq212/status/2136923689232855137"
+   },
+   {
+    "label": "Peter Yang 原帖",
+    "url": "https://x.com/petergyang/status/2137030602838958093"
+   },
+   {
+    "label": "Guillermo Rauch 原帖",
+    "url": "https://x.com/rauchg/status/2136922186317496670"
+   }
+  ]
+ },
+ {
+  "category": "技术周报",
+  "date": "2026-12-28",
+  "subtopic": "AI美术",
+  "week": "2026-12-21",
+  "weekEnd": "2026-12-27",
+  "id": "weekly-alpha-radar-20261221",
+  "title": "透明管线雷达：H3 原生 alpha 出现，但还不能替代抠像",
+  "core": "名单线本周无新权重与许可变化；问题线 H3 Alpha 原生预测透明通道，方向正中但无权重、无许可、非确定性。",
+  "points": [
+   "H3 Alpha 支持透明首尾帧控制",
+   "误差数字条件不对等、无独立复现",
+   "0.2 秒每帧验收仍无新候选达标"
+  ],
+  "tags": [
+   "透明通道",
+   "抠像",
+   "雷达"
+  ],
+  "detail": [
+   {
+    "h": "新进展",
+    "items": [
+     "H3 Alpha（Liquid Interactive，12 月 24 日）：MiniMax H3 改造，原生预测 alpha，支持带透明首帧加尾帧，演示为透明图输入、2 至 5 秒、WebM 输出。",
+     "官方自报 alpha 平均绝对误差 0.0167，低于 LTX-2.5 Alpha Gen 的 0.0978，但 H3 Alpha 多拿到首尾帧透明信息、条件不对等，测试未公开。",
+     "ComfyUI v0.50.0 伙伴节点新增 LTX AlphaGen masks，是节点接入、非模型更新；EverWorld 中间帧锚定锁姿态但不输出 alpha。"
+    ]
+   },
+   {
+    "h": "对验收的判断",
+    "items": [
+     "当前是云端试用、生成式而非确定性，无权重、无接口、无商用许可与价格，不能替代抠像管线。",
+     "值得盯三件事：接口、权重、许可；三者有一落地再拿 576 规格实测速度与半透边缘。"
+    ]
+   },
+   {
+    "h": "无进展项",
+    "items": [
+     "SAM2Matting、MatAnyone-E/2、CorridorKey、VideoMaMa++、Wan-Alpha++、GameAlpha 等名单线本周无新权重、基准或许可变化。",
+     "前景色恢复、游戏序列帧 alpha、576 抠像提速本周无可核实新解法。"
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "label": "H3 Alpha 官方演示页",
+    "url": "https://platform.liquidinteractive.ai/h3-alpha"
+   },
+   {
+    "label": "ComfyUI v0.50.0 发布说明",
+    "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0"
+   }
+  ]
+ },
+ {
   "category": "实用技巧",
   "core": "不凭空发明需求，钻进已被验证的成熟市场，只改那个没人认真解决的10%：先摆齐头部竞品学透别人做对了什么，用最低成本粗原型拿真实付款验证，再让产品自带传播理由、与消费者共创品牌。CharCharms水杯配件与WallCandy装饰挂钩是同一套打法的两次落地。",
   "date": "2026-12-28",
@@ -21372,6 +21785,19 @@ const DIGESTS = {
     ]
    },
    {
+    "h": "2026-12-21至12-27要点",
+    "items": [
+     "GPT-Ada：概念图到可编辑 3D 资产，仅邀请制，不能排进交付计划。",
+     "ComfyUI v0.50.0：ForecastCache 跳步预测，Kandinsky ImageSR 2.0 一步 4 倍进核心。",
+     "GameAsset-Tex-4B：参考图给裸模烘 2K 纹理，权重可商用，PBR 仍自做。",
+     "EverWorld-Omni：首尾帧加中间帧加多模态参考同请求，许可排除多地区。",
+     "PixRenderer：灰盒结构视频流式渲染预览，Apache-2.0。",
+     "FLUX 视频超分 V2：60 秒一遍到 4K，资产用 Precise 保结构。",
+     "大佬观点：差距在流程与上下文；隐性审美决策显性留痕；生成容易签收难。",
+     "透明雷达：H3 Alpha 原生透明出现，无权重无许可，还不能替代抠像。"
+    ]
+   },
+   {
     "h": "2026-12-14至12-20要点",
     "items": [
      "ComfyUI v0.49.0 无缝平铺节点：现代模型直接生可平铺贴图，免手工修接缝。",
@@ -21419,7 +21845,15 @@ const DIGESTS = {
    "weekly-seedance-26",
    "weekly-rodin-rigging-lowpoly",
    "weekly-nano-banana-3-mask-upscale",
-   "weekly-diffusers-js"
+   "weekly-diffusers-js",
+   "weekly-gpt-ada-voyager",
+   "weekly-comfyui-v0500",
+   "weekly-gameasset-tex-4b",
+   "weekly-everworld-omni",
+   "weekly-pixrenderer",
+   "weekly-flux-video-upscale-v2",
+   "weekly-builders-20261221",
+   "weekly-alpha-radar-20261221"
   ]
  }
 };
