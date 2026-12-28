@@ -22801,7 +22801,7 @@ const MJ_STYLES = [[1,"电影级日式半写实动画人物设计","半写实国
 const MJ_GRAD = {"半写实国风":"linear-gradient(135deg,#7a4a2b,#c98a4b)","科幻角色暗黑":"linear-gradient(135deg,#23272f,#4a5568)","场景写实人像":"linear-gradient(135deg,#5b4a68,#9a7ba8)","IP机甲":"linear-gradient(135deg,#14532d,#3f9d63)","中式东方":"linear-gradient(135deg,#7f1d1d,#c0392b)","暗黑西幻废土":"linear-gradient(135deg,#3b2f2f,#8a6d3b)","尾段":"linear-gradient(135deg,#1e3a5f,#3a6ea5)"};
 function mjGallery(){
   const cats = ["全部", ...new Set(MJ_STYLES.map(x => x[2]))];
-  return '<div class="detail-sec"><h3>风格画廊（151 个，点击卡片看详情）</h3>' +
+  return '<div class="detail-sec"><h3>风格画廊（2026-12-17 镜像版 151 个，点击卡片看详情；原文档 2026-12-27 版为 140 个，以上方索引为准）</h3>' +
     '<div class="mj-tools"><input class="mj-search" id="mjSearch" type="text" placeholder="搜风格名或编号" autocomplete="off">' +
     cats.map((c,i) => '<button class="chip' + (i===0?" active":"") + '" data-mj-cat="' + esc(c) + '" type="button">' + esc(c) + "</button>").join("") +
     '<span class="mj-count" id="mjCount"></span></div><div class="mj-grid" id="mjGrid"></div></div>';
