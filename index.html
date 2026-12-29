@@ -333,6 +333,92 @@
 const ENTRIES = [
  {
   "category": "实用技巧",
+  "core": "8个React动效与组件库逐仓核实：液态玻璃、弹簧布局、数字滚动、拖拽、开关按钮、文字背景、微交互、贝塞尔缓动各占一仓，6个MIT、2个MIT加Commons Clause。",
+  "date": "2026-12-29",
+  "detail": [
+   {
+    "h": "质感与动效引擎",
+    "items": [
+     "Liquid Glass React（rdev/liquid-glass-react，约7042星，MIT）：苹果液态玻璃效果的React组件，透镜边缘弯折背景文字；npm install liquid-glass-react装。",
+     "Motion（motiondivision/motion，约37611星，MIT）：React与JavaScript的现代动画库，弹簧与布局动画让面板改宽时相邻元素平滑让位；npm install motion装，另有Vue版motion-v，不只React。",
+     "Bézier Easing（gre/bezier-easing，约1784星，MIT）：三次贝塞尔缓动的小函数库，调两个控制点拿捏起步与减速节奏，给自写动画补曲线，不带组件。"
+    ]
+   },
+   {
+    "h": "交互组件，拖拽与数字",
+    "items": [
+     "dnd kit（clauderic/dnd-kit，约18137星，MIT）：做拖拽界面的现代工具包，不只排序，拖起卡片相邻项让位、松手落位是其典型场景。",
+     "NumberFlow（barvian/number-flow，约8115星，MIT）：数字逐位滚动切换的动画数字组件，进度环与百分号对齐是清单场景；实际支持React、Vue、Svelte与原生JS，不只React。",
+     "Animate UI（imskyleen/animate-ui，约5590星，MIT加Commons Clause）：全动画开源组件分发，React加TypeScript加Tailwind加Motion，用shadcn命令行装，开关回弹与等待完成态是其一类；与第326条同库，本条只作清单互引。"
+    ]
+   },
+   {
+    "h": "文字背景与微交互，复制即用",
+    "items": [
+     "React Bits（DavidHDev/react-bits，约55308星，MIT加Commons Clause）：自称最大的开源动画交互React与Next.js组件库，标题逐字入场与低速动态背景是清单场景；与第326条同库，本条只作清单互引。",
+     "Magic UI（magicuidesign/magicui，约24627星，MIT）：给设计工程师的界面库，动画组件与特效复制粘贴进应用，复制按钮与进度条微交互齐备，免费开源。",
+     "许可提醒：Animate UI与React Bits是MIT加Commons Clause，商用与转售组件本身受限，商用前看清条款；其余6个为MIT。"
+    ]
+   },
+   {
+    "h": "怎么选，与站内清单分工",
+    "items": [
+     "按缺口挑一两个：要苹果质感选Liquid Glass，要全局动效底座选Motion，要拖拽选dnd kit，要数字动画选NumberFlow，要现成微交互选Magic UI或Animate UI，要炫酷文字背景选React Bits，自写动画缺曲线加Bézier Easing。",
+     "与第326条分工：那条6个前端UI神器含React Bits与Animate UI，本条补液态玻璃、Motion本体、拖拽、数字滚动与缓动函数；与第397条商业组件站、第399条灵感范本站分工：这条全是开源代码库，装进自己项目。",
+     "8仓2026-12-29逐个核实存在且近期有更新，星数会变，以仓库现行版为准；清单的场景说法为作者演示描述，效果未逐个复测。"
+    ]
+   }
+  ],
+  "id": "ba-ge-react-dongxiao-zu-jian-ku",
+  "points": [
+   "8仓核实：Motion约3.8万星、React Bits约5.5万星领衔，6个MIT。",
+   "Animate UI与React Bits为MIT加Commons Clause，商用前看条款。",
+   "NumberFlow与Motion不只React，清单说法已标注纠正。"
+  ],
+  "sources": [
+   {
+    "label": "rdev/liquid-glass-react",
+    "url": "https://github.com/rdev/liquid-glass-react"
+   },
+   {
+    "label": "motiondivision/motion",
+    "url": "https://github.com/motiondivision/motion"
+   },
+   {
+    "label": "barvian/number-flow",
+    "url": "https://github.com/barvian/number-flow"
+   },
+   {
+    "label": "clauderic/dnd-kit",
+    "url": "https://github.com/clauderic/dnd-kit"
+   },
+   {
+    "label": "imskyleen/animate-ui",
+    "url": "https://github.com/imskyleen/animate-ui"
+   },
+   {
+    "label": "DavidHDev/react-bits",
+    "url": "https://github.com/DavidHDev/react-bits"
+   },
+   {
+    "label": "magicuidesign/magicui",
+    "url": "https://github.com/magicuidesign/magicui"
+   },
+   {
+    "label": "gre/bezier-easing",
+    "url": "https://github.com/gre/bezier-easing"
+   }
+  ],
+  "subtopic": "前端",
+  "tags": [
+   "去AI味",
+   "动效组件",
+   "前端设计"
+  ],
+  "title": "8个React动效组件库：液态玻璃、弹簧布局、拖拽与数字滚动逐仓核实"
+ },
+ {
+  "category": "实用技巧",
   "core": "清单11项实际10个站（Modulify占两项）：喂给AI当范本的灵感站，顶级网站、落地页、动效区块、图标与按钮文案各有出处，免费逛、付费解锁模板与素材。",
   "date": "2026-12-29",
   "detail": [
