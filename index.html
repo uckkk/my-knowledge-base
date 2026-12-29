@@ -308,6 +308,13 @@
   .embed-open:hover{color:var(--accent)}
   .embed-frame{flex:1;width:100%;min-height:0;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
   @media(max-width:760px){.embed-title{font-size:15px}.embed-bar{gap:10px}}
+  /* 专题导航（2026-12-29 用户选A案）：专题内按类型分节，手机专题横滑、原分类隐藏 */
+  .fade>.sec-head,.fade>.type-chips{max-width:none}
+  .sec-head{font-size:16px;font-weight:700;margin:26px 0 12px}
+  .sec-head span{color:var(--ink-3);font-size:12.5px;font-weight:400;font-family:var(--mono);margin-left:8px}
+  .type-chips{display:flex;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+  .topic-desc{color:var(--ink-2);font-size:14px;margin:-8px 0 16px}
+  @media(max-width:760px){.nav-tree .nav-cat{display:none}.sec-head{margin:20px 0 10px}}
 </style>
 </head>
 <body>
@@ -316,14 +323,14 @@
     <span class="site-title" id="homeLink">我的知识库</span>
     <div class="search-box">
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-      <input id="search" type="text" placeholder="搜索标题、正文" autocomplete="off" aria-label="搜索">
+      <input id="search" type="text" placeholder="搜索，试试「土气」" autocomplete="off" aria-label="搜索">
       <button id="clearBtn" type="button" aria-label="清除">×</button>
     </div>
+    <nav class="nav-tree" id="navTree"></nav>
     <div class="nav-label">入口</div>
     <button class="nav-all" type="button" data-embed="mj">MJ 风格化 P 值库<span aria-hidden="true">›</span></button>
     <button class="nav-all" type="button" data-embed="te-xiao">特效视频墙<span aria-hidden="true">›</span></button>
     <button class="nav-all" type="button" data-embed="shengtu">生图提示词墙<span aria-hidden="true">›</span></button>
-    <nav class="nav-tree" id="navTree"></nav>
   </aside>
   <main id="main"></main>
 </div>
@@ -331,6 +338,101 @@
 
 <script>
 const ENTRIES = [
+ {
+  "category": "实用技巧",
+  "core": "2026十大设计工具逐站核实：组件素材、特效发布、开源编辑器三类；与397商业组件站重叠2站只作互引，与399灵感范本站、400开源组件库分工是这条偏成品工具与编辑器。",
+  "date": "2026-12-29",
+  "detail": [
+   {
+    "h": "组件与素材库，付费为主",
+    "items": [
+     "Bencho（bencho.dev）：可现场调参的React微交互块与界面音效库，官网现称210+块、200+音效，清单「150+微交互」已过时偏少；免费选集在GitHub为MIT，Pro年付79欧元、终身99欧元一次（冬季价），含全源码与MCP。与第397条同站，本条只作清单互引，价格以397及官网现行版为准。",
+     "HorizonX（horizonx.so）：订阅制高级界面套件、模板、图标、3D与着色器库，每件带可复制的AI提示词与MCP入口，含商用许可；月付24.99美元起，年付149.90美元起，无单买、无免费试用。与第397条同站，本条只作清单互引。",
+     "Illos（illos.dev）：产品站用的动画SVG插画库，官网现称264幅五种风格、98幅免费免账号，另有组件、区块、模板与演示稿；终身69美元一次、团队199美元一次（至多10人），免费模板组件开源、插画走自有许可。原清单带联盟推广链接，本条用无推广参数的干净链接。"
+    ]
+   },
+   {
+    "h": "特效与发布，浏览器里做",
+    "items": [
+     "Filmagic（filmagic.app）：贴产品网址自动读文案品牌色生成发布预告片，可加截图录屏改时间线，导出横竖方三种画幅；制作预览免费，免费账号每月720p导出（免费模板无水印），付费月付12美元起、单条9美元一次。清单说法核实成立，闭源在线服务。",
+     "holo.spot：浏览器里设计全息箔效果，卡牌、贴纸、布料与3D物体都能上，导出2倍PNG；免费，配套Three.js工具包开源MIT。清单「卡牌全息箔」属实，实际范围更宽。",
+     "Unicorn Studio（unicorn.studio）：类设计软件画布上堆着色器、3D与动效做交互场景，发布后嵌入网站，也可导出图片视频；免费版含全部90+效果、至多8次带标志发布且限非商用，Legend月付20美元或年付168美元含商用许可与去标志。闭源，场景靠其运行时播放。",
+     "Ladybug（theladybug.app）：图片视频字体特效工作室，官网称60个效果、300+造型，明确无生成式AI、效果由自有素材算出，清单「60+效果零AI」核实成立；免费版个人用、无水印、720p不限次导出，Pro月付12美元、一次性59美元、终身149美元，商用须Pro。闭源，有网页与桌面版及剪辑插件。"
+    ]
+   },
+   {
+    "h": "开源编辑器与设计系统",
+    "items": [
+     "OpenPencil（openpencil.dev）：开源设计编辑器，能读写Figma的.fig文件，也开.pen与Sketch文件，桌面与网页版、带命令行与MCP；编辑器MIT、云端服务器Apache 2.0，免费靠捐赠。清单「开源Figma」成立，但项目年轻、兼容仍在补，重要文件先备份。",
+     "design.how：给AI编程智能体的免费设计系统与技能包，四套系统（数据工具、紧凑AI产品、智能体工具、消费应用）一条命令装进项目，另有建系统、迁移、界面审查等技能；MIT开源免费，技能安装需留邮箱。清单说法核实成立。",
+     "Graphite（graphite.art）：免费开源矢量与位图图形引擎，图层合成加节点式生成设计，浏览器里直接用；MIT或Apache 2.0双许可。清单「开源矢量与动画」基本成立，但官方仍标Alpha，动画与位图还在路上，矢量是当前强项。"
+    ]
+   },
+   {
+    "h": "怎么选，与站内清单分工",
+    "items": [
+     "按缺口挑：微交互选Bencho，整站套件选HorizonX，插画选Illos，发布片选Filmagic，全息质感选holo.spot，交互着色器场景选Unicorn Studio，无AI特效选Ladybug，替Figma选OpenPencil，给智能体立规矩选design.how，节点式矢量选Graphite。",
+     "与第397条分工：那条7个终结AI味的商业组件素材站含Bencho与HorizonX，本条不重复展开，只补其余8站；与第399条分工：那条是找灵感看范本的站，这条是直接产出的工具；与第400条分工：那条8个开源代码库装进项目，这条多为在线成品工具与编辑器。",
+     "10站2026-12-29逐个核实存在，价格为官网现行口径、促销价会变，买前以官网为准；效果类说法为官网自述，未逐个实测。"
+    ]
+   }
+  ],
+  "id": "shi-da-sheji-gongju-2026",
+  "points": [
+   "10站核实：4个开源免费（holo.spot、OpenPencil、design.how、Graphite），其余免费试用加付费。",
+   "Bencho与HorizonX与第397条重叠，只互引不重复；Illos原链接带联盟推广已换干净链接。",
+   "清单数字多已过时：Bencho现210+块，Ladybug确为60效果零AI。"
+  ],
+  "sources": [
+   {
+    "label": "Bencho官网",
+    "url": "https://bencho.dev/"
+   },
+   {
+    "label": "Filmagic官网",
+    "url": "https://filmagic.app/"
+   },
+   {
+    "label": "holo.spot官网",
+    "url": "https://holo.spot/"
+   },
+   {
+    "label": "OpenPencil官网",
+    "url": "https://openpencil.dev/"
+   },
+   {
+    "label": "Illos官网",
+    "url": "https://illos.dev/"
+   },
+   {
+    "label": "Unicorn Studio官网",
+    "url": "https://unicorn.studio/"
+   },
+   {
+    "label": "HorizonX官网",
+    "url": "https://horizonx.so/"
+   },
+   {
+    "label": "Ladybug官网",
+    "url": "https://www.theladybug.app/"
+   },
+   {
+    "label": "design.how官网",
+    "url": "https://design.how/"
+   },
+   {
+    "label": "Graphite官网",
+    "url": "https://graphite.art/"
+   }
+  ],
+  "subtopic": "前端",
+  "tags": [
+   "去AI味",
+   "设计工具",
+   "前端设计"
+  ],
+  "title": "2026十大设计工具逐站核实：微交互、发布片、全息箔与开源编辑器"
+ },
  {
   "category": "实用技巧",
   "core": "8个React动效与组件库逐仓核实：液态玻璃、弹簧布局、数字滚动、拖拽、开关按钮、文字背景、微交互、贝塞尔缓动各占一仓，6个MIT、2个MIT加Commons Clause。",
@@ -23197,6 +23299,8 @@ const clearBtn = document.getElementById("clearBtn");
 
 let keyword = "";
 let activeCat = "全部";
+let activeTopic = null;
+let activeType = "全部";
 let freshOnly = false;
 let closedCats = new Set();
 
@@ -23241,11 +23345,64 @@ function weekLabel(id, end){
   const s2 = (b[1] === a[1]) ? b[2] + "日" : b[1] + "月" + b[2] + "日";
   return "技术周报 · " + s1 + "至" + s2;
 }
+/* 专题导航（2026-12-29 用户选A案）：按子话题/标签/标题关键词/分类归类，
+   新条目自动归入、可跨专题；改规则只改这里，不维护条目名单 */
+const TOPICS = [
+  ["去AI味与前端","页面土气、模板感时先来这里",{subs:["前端","设计资源","网页特效","动效","前端组件","设计配色","设计动效","设计字体","设计规范","设计系统","设计模型"],tags:["去AI味","前端设计"],kw:["去AI味","界面","UI","动效组件"]}],
+  ["AI视频提示词","运镜、特效、电影感全在这",{subs:["AI视频","运镜","视频生成","视频模型","影视制作","视频工具","视频分析","影视工具","广播剧视频"],tags:["AI视频","运镜"],kw:["运镜","特效","视频提示词"]}],
+  ["AI图片与生图","生图、修图、质感提示词",{subs:["AI图片","图像模型","绘画技能"],tags:["AI图片"],kw:["生图","图片提示词"]}],
+  ["1元工具选款","每周选款清单与评分",{subs:["1元工具App"],tags:["1元工具"]}],
+  ["品牌大片与营销","选模、溢价、大片打法",{subs:["品牌营销"],kw:["品牌","溢价","选模","大片","奢侈"]}],
+  ["游戏美术","管线、抠像、动作与3D",{subs:["AI美术","游戏开发","游戏动效","3D建模","3D 生成","3D工具","动作捕捉"],tags:["游戏美术"],kw:["游戏美术","Spine","抠像","透明管线"]}],
+  ["赚钱与变现案例","案例、创业与财富思维",{subs:["变现案例","创业","创业案例","一人公司","AI变现","平台变现","职业变现","商业模式","投资思维","投资","经济周期"],cats:["财富与成长"],kw:["变现","赚钱","创业"]}],
+  ["智能体运营","技能、心法、维护协议",{subs:["智能体运营","智能体技能","智能体工具","智能体沙箱","智能体联网","AI协作","Agent Skill","AI记忆"],tags:["智能体"],kw:["智能体","Agent"]}],
+  ["模型语音与开源工具","模型、语音与杂项开源",{subs:["AI产品","语音克隆","语音合成","语音模型","本地大模型","模型发布","大模型接口","端侧 AI","AI 政策","行业动态","内容生产","自媒体工具","浏览器 Linux","远程桌面","架构设计","服务器","编程语言","爬虫框架","逆向工程","逆向分析","文档解析","视觉理解","视觉感知","多模态模型","无头浏览器","录屏工具","屏幕共享","资讯聚合","知识可视化","概念可视化","性能优化","音效","高效学习","提问方法","访谈观点","思维认知","人情世故","沟通技巧","组织管理","营业执照","农村宅基地","省钱技巧","支付"]}],
+  ["育儿健康与生活","孩子、老人、吃与健康",{cats:["生活"],subs:["育儿","辅食","营养","食品安全","健康运动","儿童营养","食材处理","食材保存","挑食材","食谱","厨房","护肤保湿","大脑与情绪"]}],
+  ["技术周报","每周技术动态与雷达",{cats:["技术周报"]}]
+];
+const ENTRY_TYPES = ["方法","提示词","工具清单","案例","周报"];
+const SYNONYMS = {"土气":"去AI味","模板感":"去AI味","高级感":"去AI味 设计","镜头":"运镜","赚钱":"变现","娃":"育儿","孩子":"育儿","抠像":"透明","配音":"语音"};
+function topicMatch(e, r){
+  if(r.cats && r.cats.includes(e.category)) return true;
+  if(r.subs && r.subs.includes(e.subtopic)) return true;
+  if(r.tags && e.tags.some(t => r.tags.includes(t))) return true;
+  if(r.kw){ const t = e.title + e.tags.join(" ") + (e.subtopic || ""); if(r.kw.some(x => t.includes(x))) return true; }
+  return false;
+}
+const _topicsCache = new Map();
+function topicsOf(e){
+  if(!_topicsCache.has(e.id)) _topicsCache.set(e.id, TOPICS.filter(t => topicMatch(e, t[2])).map(t => t[0]));
+  return _topicsCache.get(e.id);
+}
+function topicCount(name){ return ENTRIES.filter(e => topicsOf(e).includes(name)).length; }
+function entryType(e){
+  if(e.category === "技术周报") return "周报";
+  if(e.title.includes("提示词") || e.tags.includes("提示词")) return "提示词";
+  if(e.subtopic === "1元工具App") return "工具清单";
+  if(/^\d+个|清单|合集|盘点|仓库|个.*库|网站|工具$/.test(e.title)) return "工具清单";
+  if(["案例","卖","赚钱","变现","创业","礼盒","摆摊"].some(x => e.title.includes(x)) ||
+     ["变现案例","创业案例"].includes(e.subtopic)) return "案例";
+  return "方法";
+}
+function expandedTerms(){
+  let q = keyword;
+  for(const k in SYNONYMS) q = q.split(k).join(SYNONYMS[k]);
+  return q.split(/\s+/).filter(Boolean);
+}
 function entryMatches(e){
   if(!keyword) return true;
   const det = (e.detail || []).flatMap(s => [s.h, ...s.items]);
-  const hay = [e.title, e.core, e.category, e.subtopic, ...e.points, ...e.tags, ...det].join(" ").toLowerCase();
-  return hay.includes(keyword.toLowerCase());
+  const hay = [e.title, e.core, e.category, e.subtopic, ...e.points, ...e.tags, ...topicsOf(e), entryType(e), ...det].join(" ").toLowerCase();
+  return expandedTerms().some(t => hay.includes(t.toLowerCase()));
+}
+function currentList(){
+  if(keyword) return ENTRIES.filter(entryMatches);
+  if(activeTopic){
+    let list = ENTRIES.filter(e => topicsOf(e).includes(activeTopic));
+    if(activeType !== "全部") list = list.filter(e => entryType(e) === activeType);
+    return list;
+  }
+  return ENTRIES.filter(e => (activeCat === "全部" || e.category === activeCat) && (!freshOnly || e.date >= freshCut()));
 }
 function currentRoute(){
   const h = location.hash.replace(/^#\/?/, "");
@@ -23268,38 +23425,47 @@ function renderNav(){
   const cats = categories().sort((a,b) => ENTRIES.filter(e=>e.category===b).length - ENTRIES.filter(e=>e.category===a).length);
   const issues = weeklyIssues();
   const freshN = ENTRIES.filter(e => e.date >= freshCut()).length;
-  let html = '<button class="nav-all' + (route.type==="actions" ? " active" : "") + '" data-actions="1">我的行动页</button>' +
-    '<button class="nav-all' + (route.type==="embed" && route.key==="monitor" ? " active" : "") + '" type="button" data-embed="monitor">监控入口<span aria-hidden="true">›</span></button>' +
-    '<button class="nav-all' + (route.type==="embed" && route.key==="design" ? " active" : "") + '" type="button" data-embed="design">设计效果页<span aria-hidden="true">›</span></button>' +
-    '<button class="nav-all' + (route.type==="embed" && route.key==="samples" ? " active" : "") + '" type="button" data-embed="samples">爆款样本库<span aria-hidden="true">›</span></button>' +
+  const topicsSorted = TOPICS.map(t => [t[0], topicCount(t[0])]).sort((a,b) => b[1] - a[1]);
+  let html = '<div class="nav-label">专题</div>' +
+    topicsSorted.map(t => '<button class="nav-all' + (onList && activeTopic === t[0] && !keyword ? " active" : "") + '" data-topic="' + esc(t[0]) + '">' + esc(t[0]) + '<span class="nav-count">' + t[1] + "</span></button>").join("") +
     '<div class="nav-label">分类</div>' +
-    '<button class="nav-all' + (onList && activeCat === "全部" && !freshOnly ? " active" : "") + '" data-all="1">全部条目<span class="nav-count">' + ENTRIES.length + "</span></button>";
+    '<button class="nav-all' + (onList && !activeTopic && activeCat === "全部" && !freshOnly && !keyword ? " active" : "") + '" data-all="1">全部条目<span class="nav-count">' + ENTRIES.length + "</span></button>";
   cats.forEach(c => {
     const n = ENTRIES.filter(e => e.category === c).length;
     html += '<div class="nav-cat">' +
-      '<button class="nav-cat-name' + (onList && activeCat === c && !freshOnly ? " active" : "") + '" data-cat="' + esc(c) + '">' + esc(c) + '<span class="nav-count">' + n + "</span></button></div>";
+      '<button class="nav-cat-name' + (onList && !activeTopic && activeCat === c && !freshOnly && !keyword ? " active" : "") + '" data-cat="' + esc(c) + '">' + esc(c) + '<span class="nav-count">' + n + "</span></button></div>";
   });
   html += '<div class="nav-label">周报</div>' +
     (issues.length ? '<button class="nav-all' + (route.type==="weekly" || route.type==="issue" ? " active" : "") + '" data-weekly="1">周报列表<span class="nav-count">' + issues.length + ' 期</span></button>' : "") +
-    '<button class="nav-all' + (onList && freshOnly ? " active" : "") + '" data-fresh="1">本周新增<span class="nav-count">' + freshN + "</span></button>";
+    '<button class="nav-all' + (onList && freshOnly && !activeTopic && !keyword ? " active" : "") + '" data-fresh="1">本周新增<span class="nav-count">' + freshN + "</span></button>" +
+    '<div class="nav-label">其他</div>' +
+    '<button class="nav-all' + (route.type==="actions" ? " active" : "") + '" data-actions="1">我的行动页</button>' +
+    '<button class="nav-all' + (route.type==="embed" && route.key==="monitor" ? " active" : "") + '" type="button" data-embed="monitor">监控入口<span aria-hidden="true">›</span></button>' +
+    '<button class="nav-all' + (route.type==="embed" && route.key==="design" ? " active" : "") + '" type="button" data-embed="design">设计效果页<span aria-hidden="true">›</span></button>' +
+    '<button class="nav-all' + (route.type==="embed" && route.key==="samples" ? " active" : "") + '" type="button" data-embed="samples">爆款样本库<span aria-hidden="true">›</span></button>';
   navTree.innerHTML = html;
   document.querySelectorAll("aside > [data-embed]").forEach(b =>
     b.classList.toggle("active", route.type === "embed" && route.key === b.getAttribute("data-embed")));
   navTree.querySelectorAll("[data-embed]").forEach(b => b.addEventListener("click", () => goEmbed(b.getAttribute("data-embed"))));
   navTree.querySelector("[data-actions]").addEventListener("click", () => { location.hash = "#/a"; render(); });
+  navTree.querySelectorAll("[data-topic]").forEach(b => b.addEventListener("click", () => {
+    activeTopic = b.getAttribute("data-topic"); activeType = "全部"; freshOnly = false;
+    keyword = ""; searchInput.value = ""; clearBtn.classList.remove("show");
+    location.hash = "#/"; render(); window.scrollTo(0, 0);
+  }));
   navTree.querySelector("[data-all]").addEventListener("click", () => {
-    activeCat = "全部"; freshOnly = false; keyword = ""; searchInput.value = ""; clearBtn.classList.remove("show");
+    activeCat = "全部"; activeTopic = null; activeType = "全部"; freshOnly = false; keyword = ""; searchInput.value = ""; clearBtn.classList.remove("show");
     location.hash = "#/"; render();
   });
   const wkBtn = navTree.querySelector("[data-weekly]");
   if(wkBtn) wkBtn.addEventListener("click", () => { location.hash = "#/w"; render(); });
   navTree.querySelector("[data-fresh]").addEventListener("click", () => {
-    freshOnly = !freshOnly;
+    freshOnly = !freshOnly; if(freshOnly){ activeTopic = null; activeType = "全部"; }
     location.hash = "#/"; render();
   });
   navTree.querySelectorAll("[data-cat]").forEach(b => b.addEventListener("click", () => {
     activeCat = b.getAttribute("data-cat");
-    freshOnly = false;
+    activeTopic = null; activeType = "全部"; freshOnly = false;
     location.hash = "#/"; render();
   }));
 }
@@ -23339,10 +23505,12 @@ function tileHtml(e, ctx){
 }
 
 function renderList(){
-  let list = ENTRIES.filter(e => (activeCat === "全部" || e.category === activeCat) && entryMatches(e) && (!freshOnly || e.date >= freshCut()));
+  const list = currentList();
   let html = '<div class="fade">';
   if(keyword){
-    html += '<div class="search-note">搜索「' + esc(keyword) + "」</div>";
+    const expanded = expandedTerms().join(" ") !== keyword;
+    html += '<div class="search-note">搜索「' + esc(keyword) + "」· " + list.length + " 条" +
+      (expanded ? "（已做同义词扩展：" + esc(expandedTerms().join(" ")) + "）" : "") + "</div>";
     Object.keys(DIGESTS).forEach(cat => {
       const d = DIGESTS[cat];
       if(!digestMatches(d)) return;
@@ -23350,6 +23518,25 @@ function renderList(){
         "<h2>" + hl(d.title) + "</h2><p>" + hl(d.lead) + "</p>" +
         d.sections.map(sec => "<h3>" + esc(sec.h) + '</h3><ul>' + sec.items.map(i => "<li>" + hl(i) + "</li>").join("") + "</ul>").join("") +
         '<span class="go" data-digest="' + esc(cat) + '">打开干货页 →</span></div>';
+    });
+    html += list.length === 0 ? '<div class="empty">没有找到相关内容</div>'
+      : '<div class="gallery-grid">' + list.map(e => tileHtml(e, "全部")).join("") + "</div>";
+  } else if(activeTopic){
+    const topic = TOPICS.find(t => t[0] === activeTopic);
+    const all = ENTRIES.filter(e => topicsOf(e).includes(activeTopic));
+    html += '<div class="list-head"><h1>' + esc(activeTopic) + '</h1>' +
+      '<span class="lh-stat">' + all.length + " 条 · 专题内按类型分节</span></div>" +
+      '<p class="topic-desc">' + esc(topic ? topic[1] : "") + "</p>" +
+      '<div class="type-chips">' + ["全部", ...ENTRY_TYPES].map(t => {
+        const n = t === "全部" ? all.length : all.filter(e => entryType(e) === t).length;
+        return n ? '<button class="chip' + (activeType === t ? " active" : "") + '" type="button" data-type="' + t + '">' + t + " " + n + "</button>" : "";
+      }).join("") + "</div>";
+    if(list.length === 0) html += '<div class="empty">没有找到相关内容</div>';
+    ENTRY_TYPES.forEach(t => {
+      const g = list.filter(e => entryType(e) === t);
+      if(!g.length) return;
+      html += '<h2 class="sec-head">' + t + "<span>" + g.length + ' 条</span></h2>' +
+        '<div class="gallery-grid">' + g.map(e => tileHtml(e, "全部")).join("") + "</div>";
     });
   } else {
     const freshN = ENTRIES.filter(e => e.date >= freshCut()).length;
@@ -23359,11 +23546,8 @@ function renderList(){
       (activeCat !== "全部" && DIGESTS[activeCat]
         ? '<span class="lh-digest" data-digest="' + esc(activeCat) + '">先看整理：' + esc(DIGESTS[activeCat].title) + " →</span>" : "") +
       "</div>";
-  }
-  if(list.length === 0){
-    html += '<div class="empty">没有找到相关内容</div>';
-  } else {
-    html += '<div class="gallery-grid">' + list.map(e => tileHtml(e, activeCat)).join("") + "</div>";
+    html += list.length === 0 ? '<div class="empty">没有找到相关内容</div>'
+      : '<div class="gallery-grid">' + list.map(e => tileHtml(e, activeCat)).join("") + "</div>";
   }
   html += "</div>";
   main.innerHTML = html;
@@ -23373,14 +23557,14 @@ function renderList(){
   main.querySelectorAll("[data-digest]").forEach(r => r.addEventListener("click", () => {
     location.hash = "#/d/" + encodeURIComponent(r.getAttribute("data-digest"));
   }));
-  main.querySelectorAll("[data-issue]").forEach(r => r.addEventListener("click", () => {
-    location.hash = "#/w/" + r.getAttribute("data-issue");
+  main.querySelectorAll("[data-type]").forEach(r => r.addEventListener("click", () => {
+    activeType = r.getAttribute("data-type"); renderList();
   }));
   renderNav(null);
 }
 
 function prevNext(id){
-  const list = ENTRIES.filter(e => (activeCat === "全部" || e.category === activeCat) && entryMatches(e) && (!freshOnly || e.date >= freshCut()));
+  const list = currentList();
   const i = list.findIndex(e => e.id === id);
   if(i < 0) return "";
   const prev = i > 0 ? list[i - 1] : null;
@@ -23466,7 +23650,7 @@ function renderEntry(id){
     box.innerHTML = '<video controls autoplay playsinline preload="none" src="' + esc(e.video) + '"></video>';
   });
   const cl = main.querySelector("[data-cat-link]");
-  if(cl) cl.addEventListener("click", ev => { ev.preventDefault(); activeCat = cl.getAttribute("data-cat-link"); location.hash = "#/"; render(); });
+  if(cl) cl.addEventListener("click", ev => { ev.preventDefault(); activeCat = cl.getAttribute("data-cat-link"); activeTopic = null; activeType = "全部"; location.hash = "#/"; render(); });
   const copyBtn = document.getElementById("copyLink");
   if(copyBtn) copyBtn.addEventListener("click", () => {
     const url = location.href.split("#")[0] + "#/e/" + id;
@@ -23518,7 +23702,7 @@ function renderDigest(cat){
     '<a class="back-link" id="backLink">← 返回列表</a></div>';
   document.getElementById("backLink").addEventListener("click", () => { location.hash = "#/"; });
   const cl = main.querySelector("[data-cat-link]");
-  if(cl) cl.addEventListener("click", ev => { ev.preventDefault(); activeCat = cat; location.hash = "#/"; render(); });
+  if(cl) cl.addEventListener("click", ev => { ev.preventDefault(); activeCat = cat; activeTopic = null; activeType = "全部"; location.hash = "#/"; render(); });
   renderNav(null);
   window.scrollTo(0, 0);
 }
@@ -23706,7 +23890,7 @@ main.addEventListener("click", ev => {
 });
 window.addEventListener("hashchange", render);
 document.getElementById("homeLink").addEventListener("click", () => {
-  activeCat = "全部"; freshOnly = false; keyword = ""; searchInput.value = ""; clearBtn.classList.remove("show");
+  activeCat = "全部"; activeTopic = null; activeType = "全部"; freshOnly = false; keyword = ""; searchInput.value = ""; clearBtn.classList.remove("show");
   location.hash = "#/"; render();
 });
 searchInput.addEventListener("input", () => {
