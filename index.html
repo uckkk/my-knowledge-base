@@ -340,6 +340,123 @@
 const ENTRIES = [
  {
   "category": "实用技巧",
+  "core": "15个动效与图形开源库逐仓核实：界面动画选Motion/Anime.js/React Spring，画布编辑器选Konva，3D选Three.js，演示动画选Motion Canvas；14个MIT、Theatre.js为Apache-2.0。Motion与第400条同仓只作互引。",
+  "date": "2026-12-29",
+  "detail": [
+   {
+    "h": "界面动画，先看这四个",
+    "items": [
+     "Motion（motiondivision/motion，约37674星，MIT）：React与原生JS动画、手势与过渡，与第400条同仓，选型细节看400，不重复展开。",
+     "Anime.js（juliangarnier/anime，约76665星，MIT）：HTML/CSS/SVG/JS对象动画引擎，时间轴与精确控制成熟，非React项目首选之一。",
+     "React Spring（pmndrs/react-spring，约29426星，MIT）：弹簧物理动画，React界面要自然回弹感用它；与Motion二选一，别叠用。",
+     "TweenJS（CreateJS/TweenJS，约3938星，MIT）与Shifty（jeremyckahn/shifty，约1996星，MIT）：轻量补间引擎，TweenJS自2023-12未更新、老项目维护才碰；Shifty仍在更新，要极小体积补间用它。"
+    ]
+   },
+   {
+    "h": "图形画布与编辑器",
+    "items": [
+     "Konva（konvajs/konva，约15589星，MIT）：Canvas场景图框架，拖拽、变换、事件齐全，做设计编辑器/白板/图表交互首选。",
+     "Two.js（jonobr1/two.js，约9242星，MIT）：SVG/Canvas/WebGL三渲染器同API的2D绘图，矢量图形动画用它。",
+     "Theatre.js（theatre-js/theatre，约13473星，Apache-2.0）：可视化时间轴编辑器调网页动画，HTML/SVG/3D对象都能编排；2024-08后未见更新，引入前先验兼容。",
+     "Lottie Web（airbnb/lottie-web，约33535星，MIT）：浏览器渲染After Effects导出的矢量动画，设计师出片、前端直接播。"
+    ]
+   },
+   {
+    "h": "3D与演示可视化",
+    "items": [
+     "Three.js（mrdoob/three.js，约123290星，MIT）：网页3D事实标准，场景/动画/沉浸体验都从它起步。",
+     "Lume（lume/lume，MIT）：用HTML元素写2D/3D交互体验，CSS3D与WebGL混合，适合声明式3D界面；星数本轮接口限流未核到。",
+     "Motion Canvas（motion-canvas/motion-canvas，约21803星，MIT）：用TypeScript代码做动画图形与视觉演示，偏出片讲解，不是界面动效库。",
+     "MathBox（unconed/mathbox，约1519星，MIT）：WebGL数学图示与可视化，2023-05后未更新，数学演示专用、慎入新项目。"
+    ]
+   },
+   {
+    "h": "导出与数值过渡",
+    "items": [
+     "gifenc（mattdesl/gifenc，约773星，MIT）：编程生成动画GIF，快速编码；2024-09后未更新，功能单一够用。",
+     "Ola（franciscop/ola，约2326星，MIT）：数值平滑插值过渡，数字/坐标变化要顺滑时单独引它，不必上整套动画库。",
+     "清单定位逐仓核对仓库描述均成立；星数与更新时间为2026-12-29核实口径。给AI编程助手喂库时按用途只给一个，别15个全塞。"
+    ]
+   }
+  ],
+  "id": "shi-wu-ge-dongxiao-tu-xing-ku",
+  "points": [
+   "界面动画Motion/Anime.js/React Spring三选一",
+   "编辑器Konva，3D用Three.js",
+   "14个MIT，Theatre.js是Apache-2.0"
+  ],
+  "sources": [
+   {
+    "label": "Motion Canvas",
+    "url": "https://github.com/motion-canvas/motion-canvas"
+   },
+   {
+    "label": "gifenc",
+    "url": "https://github.com/mattdesl/gifenc"
+   },
+   {
+    "label": "Motion",
+    "url": "https://github.com/motiondivision/motion"
+   },
+   {
+    "label": "TweenJS",
+    "url": "https://github.com/CreateJS/TweenJS"
+   },
+   {
+    "label": "React Spring",
+    "url": "https://github.com/pmndrs/react-spring"
+   },
+   {
+    "label": "Theatre.js",
+    "url": "https://github.com/theatre-js/theatre"
+   },
+   {
+    "label": "Two.js",
+    "url": "https://github.com/jonobr1/two.js"
+   },
+   {
+    "label": "Lottie Web",
+    "url": "https://github.com/airbnb/lottie-web"
+   },
+   {
+    "label": "Ola",
+    "url": "https://github.com/franciscop/ola"
+   },
+   {
+    "label": "MathBox",
+    "url": "https://github.com/unconed/mathbox"
+   },
+   {
+    "label": "Konva",
+    "url": "https://github.com/konvajs/konva"
+   },
+   {
+    "label": "Three.js",
+    "url": "https://github.com/mrdoob/three.js"
+   },
+   {
+    "label": "Shifty",
+    "url": "https://github.com/jeremyckahn/shifty"
+   },
+   {
+    "label": "Lume",
+    "url": "https://github.com/lume/lume"
+   },
+   {
+    "label": "Anime.js",
+    "url": "https://github.com/juliangarnier/anime"
+   }
+  ],
+  "subtopic": "前端",
+  "tags": [
+   "去AI味",
+   "动效组件",
+   "前端设计"
+  ],
+  "title": "15个动效图形开源库逐仓核实：界面动画、画布编辑器与3D怎么选"
+ },
+ {
+  "category": "实用技巧",
   "core": "角色设定图三联版式：左脸部特写、中央藏脸正面全身、右背面；中央藏脸让视频生成优先参照左图大脸，脸更稳。作者用Midjourney V9出图，附4张样本可自由使用（作者原话）。",
   "date": "2026-12-29",
   "detail": [
