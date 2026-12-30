@@ -342,6 +342,72 @@
 const ENTRIES = [
  {
   "category": "开源项目",
+  "core": "逆向工具三件套存档：REA让智能体拆软件与二进制，rea-games录制游戏行为并逐帧验证复刻，wechat-cocos-unpack解微信Cocos小游戏还原Creator工程；zip只本地存档不公开，第三方依赖与许可有两处未核清已标注。",
+  "date": "2026-12-30",
+  "detail": [
+   {
+    "h": "REA：通用逆向（morluto/rea）",
+    "items": [
+     "用途：让编码智能体经MCP或命令行检查软件内部，从应用行为、Electron与JS、安卓到原生二进制，返回带证据的结论与检查边界；原生分析可接Hopper、Ghidra、IDA或Kuna（自备或经询问安装Hopper）。",
+     "核实（2026-12-30）：MIT许可，版本7.1.0，Node要求22.23.4以上22系、24.22.1以上24系或26.12.1以上；安装为可信目录运行npx rea-agents setup，会备份并修改智能体配置。仓库当日约51.6万星、12.2万fork，数字为平台显示未独立核实。",
+     "官方口径：只从该仓库、rea.tools或npm官方包rea-agents获取；更新重跑setup。官网rea.tools有安装指南与案例（恐龙游戏改速度、Notion复制链路等，案例效果为官方自述未复测）。"
+    ]
+   },
+   {
+    "h": "rea-games：游戏复刻逐帧验证（erkamyaman/rea-games）",
+    "items": [
+     "与REA关系：同属REA家族，rea拆软件、rea-games做游戏，代码不依赖rea；另有rea-video、craft-anything等同族项目（README自述）。",
+     "方法四步：假时钟加种子随机录制原游戏（输入、每个随机数、逐步状态）；GAME.md写行为规格（规则、帧内顺序、常量、怪癖含原版bug）；任意引擎重建（Web、Godot、Rust Bevy、Unity）；verify逐帧比对，首个差异报路径。故意改坏常量验证会失败，为作者自述。",
+     "核实（2026-12-30）：MIT许可，974星，版本1.2.1，Node 22以上，零运行时依赖；10个示例游戏（2048、Chrome恐龙等）原作均为开源，在线可玩erkamyaman.github.io/rea-games；可作Claude Code与Codex插件安装。"
+    ]
+   },
+   {
+    "h": "wechat-cocos-unpack：微信Cocos小游戏解包（本地存档）",
+    "items": [
+     "流程：定位本机微信缓存wxapkg版本目录（微信4.x在radium/users下applet/packages），wedecode只解包不走小程序反编译，cc-reverse还原Creator工程脚本与远程bundle资源；加密包靠路径里wx开头AppID解密，不要拷走再解；有.jsc先找xxteaKey，找不到问用户不猜密钥。",
+     "存档：用户提供zip原样存~/workspace/reverse-tools/并写README索引，不上传公开站、不进公开仓库；包内SKILL.md加7个JS脚本共477行加1篇参考文档，偏Windows路径，Node 18以上。",
+     "使用边界：只用于自有或已授权游戏的逆向分析与学习；解出的素材代码版权归原作者不分发；报告不写统计密钥、登录密钥。"
+    ]
+   },
+   {
+    "h": "安全门结论（2026-12-30只读检查，未执行任何脚本）",
+    "items": [
+     "rea-games通过：无安装脚本、零依赖、无外联下载（已查package.json与bin入口）；录制会运行目标游戏代码，只跑可信或授权目标。",
+     "REA部分核清：package.json无postinstall，prepare只在源码环境给release-please打补丁，install.sh只查官方GitHub最新版并装官方npm包；但仓库约495MB未全量逐行审计，不作全量安全保证，且本职读二进制与运行时观察权限面大，只在隔离环境对授权目标用、只走官方渠道。",
+     "zip本体通过、两处存疑：脚本可读无混淆无eval无窃凭据，download-remote只向游戏自身服务器下远程资源（功能必需）；但install-dep会全局npm install wedecode与cc-reverse，两第三方包本次未审计，装前先查来源许可；zip内无LICENSE，许可不明，只本地自用不再分发。"
+    ]
+   }
+  ],
+  "id": "rea-nixiang-wechat-cocos-jiebao",
+  "points": [
+   "REA拆软件二进制，rea-games逐帧验证游戏复刻，均MIT",
+   "微信Cocos解包zip本地存档不公开，第三方依赖未审计已标注",
+   "只用于自有或已授权目标，REA未全量审计隔离环境用"
+  ],
+  "sources": [
+   {
+    "label": "GitHub仓库 morluto/rea",
+    "url": "https://github.com/morluto/rea"
+   },
+   {
+    "label": "GitHub仓库 erkamyaman/rea-games",
+    "url": "https://github.com/erkamyaman/rea-games"
+   },
+   {
+    "label": "用户提供本地存档 wechat-cocos-unpack.zip（无公开链接）",
+    "url": ""
+   }
+  ],
+  "subtopic": "游戏开发",
+  "tags": [
+   "游戏逆向",
+   "微信小游戏",
+   "Cocos解包"
+  ],
+  "title": "REA逆向工具存档：拆软件、逐帧验证游戏复刻，附微信Cocos小游戏解包"
+ },
+ {
+  "category": "开源项目",
   "core": "Wyzowl把320个原创音效按CC0免费公开，28类、48kHz 24-bit WAV共67MB；每个音效带结构化数据（适用/禁用场景、时长、同步点、响度、人声下压量、叠加搭配），AI读GUIDE.md与sounds.json即可按画面选音、卡点、混音。",
   "date": "2026-12-30",
   "detail": [
