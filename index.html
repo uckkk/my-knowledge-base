@@ -341,6 +341,73 @@
 <script>
 const ENTRIES = [
  {
+  "category": "开源项目",
+  "core": "开源 Agent Sprite Forge 把一句话需求变成整套2D游戏美术：先出几版角色挑定稿，再把待机、奔跑、出招、受击等动作和地图关卡一起画齐，导出 Godot、Aseprite 或单个网页游戏在浏览器直接玩。",
+  "date": "2026-12-31",
+  "detail": [
+   {
+    "h": "是什么与流程",
+    "items": [
+     "仓库 0x0funky/agent-sprite-forge 是一套智能体技能，把需求变成2D游戏美术：角色、动作、地图，以及浏览器可玩的整游戏；一份AI订阅够用，无需另备接口密钥",
+     "流程：说清什么角色，先出几版挑定稿，再把整套动作画齐，待机、奔跑、出招、受击，连地图关卡一起出",
+     "官方流程细化为：说需求，AI先画、人工先批第一张，工具测修背景、像素格、尺寸、颜色、时序和脚不滑，只重画坏帧，最后导出引擎文件",
+     "与第398、417条区别：那两条是把已有动作转 Spine 或序列帧，本条是AI从零生成角色、动作和地图；与第287条 Astra 做游戏同属一句话做游戏，本条落在2D美术资产与可玩页"
+    ]
+   },
+   {
+    "h": "装法与分工",
+    "items": [
+     "Codex、Grok、Antigravity 可单独干，既指挥又画图：克隆官方仓库，装依赖清单，再跑安装脚本并指定主机，如 Codex 用 --host codex，Grok 用 --host grok，Antigravity 用 --host agents",
+     "Claude Code 指挥好但不能单独画图，须配 Codex 或 Grok 画图；官方推荐组合是 Claude 指挥、Codex 逐帧画、Grok 出片段给动作",
+     "Claude Code 走插件市场安装：先添加 0x0funky/agent-sprite-forge（稀疏检出 .claude-plugin 与 skills），再安装插件，另装 numpy、Pillow、scipy",
+     "依赖清单只有 numpy、Pillow、scipy 三个主流包；片段功能需 ffmpeg 5.1 以上，HD-2D 与横版需 Blender 4.2 以上"
+    ]
+   },
+   {
+    "h": "导出与提示词示例",
+    "items": [
+     "导出支持 PNG 帧与图集带时序、Aseprite、Godot 4、WebM 与 MP4、Tiled 与 LDtk 地图，以及单个 HTML 可玩页，发给朋友直接玩",
+     "提示词示例：$generate2dsprite 做主定稿图，先出三版挑一版；$video2dsprite 转待机、奔跑、攻击、受击并导出 Godot",
+     "$generate2dmap 做可走地图或 HD-2D 首领战场景",
+     "作者画面称今日新增2086星，未独立核实星数，不作热度依据"
+    ]
+   },
+   {
+    "h": "局限与安全核实",
+    "items": [
+     "官方自述局限：手和脸须自己看，工具判不了；可玩页是网页不是引擎工程，只在 Windows 一台机 Chrome 与 Edge 试过",
+     "许可为 MIT（Copyright 2026 0x0funky），可商用并保留版权声明；其自有游戏 HUNDRED BONES 的代码美术不在仓库与许可内",
+     "安全门已查：许可、依赖清单三个主流包、安装脚本全文（纯标准库，只把技能文件夹复制进本机技能目录、替换前备份、写校验清单，子进程只跑 git 查来源提交，无网络请求、无窃凭据、无混淆、无动态执行），结论通过；其余脚本未全量审计",
+     "作者 CHAN的AI领域，27.5秒竖屏720×1280，点赞1收藏0转发1评论0（播放页实测）"
+    ]
+   }
+  ],
+  "id": "agent-sprite-forge",
+  "points": [
+   "一句话变2D游戏：先出几版角色挑定稿，再画齐待机奔跑出招受击与地图关卡",
+   "Codex、Grok 可单独干；Claude Code 不能画，须配其一，官方荐 Claude 指挥加 Codex 逐帧画",
+   "导出 Godot、Aseprite、图集带时序，或单个网页游戏浏览器直接玩"
+  ],
+  "sources": [
+   {
+    "label": "视频号原片：CHAN的AI领域讲 Sprite Forge",
+    "url": "https://weixin.qq.com/sph/APHjj2taZa"
+   },
+   {
+    "label": "GitHub 仓库：0x0funky/agent-sprite-forge",
+    "url": "https://github.com/0x0funky/agent-sprite-forge"
+   }
+  ],
+  "subtopic": "游戏开发",
+  "tags": [
+   "2D游戏",
+   "角色动作",
+   "开源工具"
+  ],
+  "title": "Sprite Forge开源：一句话生成2D游戏角色、整套动作与地图，导出Godot、Aseprite或浏览器直接玩",
+  "video": "videos/agent-sprite-forge.mp4"
+ },
+ {
   "category": "AI与商业化",
   "core": "给网红店做氛围感服装视频不用实拍：进AILookOra选一个服装展示模板，上传模特图和穿搭图，输入一句换人换装指令，模板的镜头动作场景全保留，人物服装换成自己的。",
   "date": "2026-12-30",
